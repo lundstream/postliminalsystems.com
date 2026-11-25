@@ -935,3 +935,11 @@ img { max-width: 100%; display: block; }
   .hero-stats { flex-direction: column; gap: 20px; }
   .hero-stat-divider { width: 40px; height: 1px; }
 }
+
+/* --- Screenshot placeholder (until real screenshots are in images/) --- */
+.screenshot-placeholder {
+  display: grid; place-items: center; min-height: 360px; padding: 24px;
+  color: var(--text3); font-size: 14px; text-align: center;
+  background: repeating-linear-gradient(45deg, var(--card), var(--card) 12px, var(--card2) 12px, var(--card2) 24px);
+}
+.deploy-icon { font-weight: 700; color: var(--accent); }

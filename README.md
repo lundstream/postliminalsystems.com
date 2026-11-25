@@ -1,6 +1,6 @@
 # PostLiminal Systems — Website
 
-Marketing website for [Liminal](https://github.com/lundstream/Liminal) at **postliminalsystems.com**.
+Website for [Liminal Homelab](https://github.com/lundstream/Liminal-homelab) at **postliminalsystems.com**.
 
 ## Run with Docker
 
@@ -22,10 +22,10 @@ npx serve public
 
 ```
 public/
-  index.html    — Single-page marketing site
+  index.html    — Single page about Liminal Homelab
   style.css     — Styles (matches Liminal's dark design language)
   app.js        — Scroll animations & mobile nav
-  images/       — Product screenshots
+  images/       — Product screenshots (overview.png and rollback.png replace the two placeholders in index.html)
 nginx.conf      — Production nginx config with security headers
 Dockerfile      — nginx:alpine container
 docker-compose.yml
