@@ -3,423 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liminal Homelab: keep your homelab patched without watching it</title>
+  <title>Liminal Homelab: patch your homelab, and undo the update that breaks it</title>
   <meta name="description" content="Liminal Homelab patches your Proxmox guests, Linux and Windows machines and Docker containers. It takes a snapshot before every change, checks health afterwards and rolls back by itself when something breaks.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#2FBF87">
+  <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Nav -->
-  <nav class="nav" id="nav">
-    <div class="nav-inner container">
-      <a href="#" class="nav-brand">
-        <img src="logo.svg" alt="Liminal" class="brand-logo">
-        <span class="brand-text">Liminal Homelab</span>
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a href="#features">Features</a>
-        <a href="#rollback">Rollback</a>
-        <a href="#architecture">How It Works</a>
-        <a href="#security">Security</a>
-        <a href="#status">Status</a>
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">liminal<span>homelab</span></a>
+      <div class="nav-links">
+        <a href="#night">A night with it</a>
+        <a href="#does">What it does</a>
+        <a href="#how">How it works</a>
+        <a href="#trust">Trust</a>
+        <a class="btn" href="#install">Install it</a>
       </div>
-      <div class="nav-actions">
-        <a href="https://github.com/lundstream/Liminal-homelab" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
-        <a href="https://discord.gg/NpwsJqhfxF" target="_blank" rel="noopener" class="btn btn-ghost">Discord</a>
+    </nav>
+
+    <div class="hero-inner">
+      <h1 class="headline" id="headline" title="Click to replay">
+        <span class="sr">Patch. Oops. Undo.</span>
+        <span class="line l1" aria-hidden="true">Patch.</span>
+        <span class="line l2" aria-hidden="true"><span class="oops">Oops.</span></span>
+        <span class="line l3" aria-hidden="true">Undo.</span>
+      </h1>
+      <div class="hero-copy">
+        <p>Liminal patches your homelab while you sleep. It takes a snapshot first, checks that everything still works, and rolls back by itself when it doesn't.</p>
+        <div class="cta-row">
+          <a class="btn" href="#install">Install it</a>
+          <a class="btn btn-line" href="https://github.com/lundstream/Liminal-homelab">See the code on GitHub</a>
+        </div>
+        <p class="fine">Free and self-hosted. For Proxmox, Linux, Windows and Docker.</p>
       </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="sticker">Early<br>version</div>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-bg">
-      <div class="hero-glow"></div>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="container hero-content">
-      <div class="hero-badge">Free &middot; Self-hosted &middot; No cloud account</div>
-      <h1>Keep your homelab patched.<br>Without watching it.<br><span class="text-accent">And roll back what breaks.</span></h1>
-      <p class="hero-sub">Liminal connects out to your Proxmox node, your Linux and Windows guests and your Docker hosts. It takes a snapshot before every change, checks health afterwards and rolls back by itself when something breaks.</p>
-      <div class="hero-actions">
-        <a href="#install" class="btn btn-primary btn-lg">
-          Install it
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/lundstream/Liminal-homelab" target="_blank" rel="noopener" class="btn btn-outline btn-lg">View on GitHub</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="hero-stat-value">1</span>
-          <span class="hero-stat-label">Small VM runs it all</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-value">0</span>
-          <span class="hero-stat-label">Agents on Linux and Docker hosts</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-value">$0</span>
-          <span class="hero-stat-label">Cost</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main>
+    <section class="section" id="night" aria-labelledby="night-h">
+      <h2 id="night-h">Updates break things. Usually at the worst time.</h2>
+      <p class="lead">So most of us patch late, or not at all. Here is the same bad update on a night when Liminal is running. The times are an example; the steps are what it does.</p>
 
-  <!-- Proof strip -->
-  <section class="proof-strip">
-    <div class="container">
-      <div class="proof-items">
-        <div class="proof-item">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <span>Snapshot before every change</span>
-        </div>
-        <div class="proof-item">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <span>Automatic rollback on a failed health check</span>
-        </div>
-        <div class="proof-item">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <span>No cloud account, no subscription</span>
-        </div>
-        <div class="proof-item">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <span>Works with your own local AI, if you want it</span>
-        </div>
-      </div>
-    </div>
-  </section>
+      <ol class="nightlog">
+        <li><time>02:00</time><div><h3>Snapshot</h3><p>The maintenance window opens. Liminal takes a Proxmox snapshot of the web server before it touches anything.</p></div></li>
+        <li><time>02:01</time><div><h3>Updates go in</h3><p>Seven packages, one of them a new nginx.</p></div></li>
+        <li class="bad"><time>02:02</time><div><h3>The health check fails</h3><p>The server is back, but nothing answers on port 443. Liminal waits a minute and checks again, three times in all.</p></div></li>
+        <li class="good"><time>02:05</time><div><h3>Rolled back</h3><p>The machine goes back to the snapshot from 02:00, and the check runs again. Healthy.</p></div></li>
+        <li><time>02:06</time><div><h3>That version is held</h3><p>The nginx that broke things is not tried again by itself. A newer one will be offered when it exists.</p></div></li>
+        <li class="you"><time>07:30</time><div><h3>You read one mail</h3><p>What went wrong, what Liminal did, and that it checked again. The site was down for a few minutes while you slept.</p></div></li>
+      </ol>
+    </section>
 
-  <!-- Product screenshot -->
-  <section class="product-showcase" id="product">
-    <div class="container">
-      <div class="screenshot-frame">
-        <div class="screenshot-bar">
-          <div class="screenshot-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="screenshot-url">liminal.lan</span>
-        </div>
-        <!-- SCREENSHOT 1: the overview, from a real run. Replace this block with <img src="images/overview.png" ...> -->
-        <div class="screenshot-placeholder">Screenshot of the overview goes here</div>
-      </div>
-    </div>
-  </section>
+    <section class="section" id="does" aria-labelledby="does-h">
+      <h2 id="does-h">One verdict first. Details when you want them.</h2>
+      <p class="lead">The overview answers one question before anything else: is everything on plan, or does something need you?</p>
 
-  <!-- Features -->
-  <section class="features" id="features">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">What it does</div>
-        <h2>One verdict for the whole homelab.<br>Then the details, if you want them.</h2>
-        <p class="section-sub">The overview answers one question first: is everything on plan, or does something need you? Everything else is one click below that.</p>
+      <dl class="does">
+        <div><dt>Patches</dt><dd>Linux guests with apt or dnf, Windows guests, and Docker containers. A snapshot or a verified backup first, a health check after, a rollback when the check fails.</dd></div>
+        <div><dt>Waits</dt><dd>Rings decide how long an update rests before it goes in, when it must be in, and in which maintenance window it may run.</dd></div>
+        <div><dt>Asks</dt><dd>Every machine starts with a dry run that shows the plan and changes nothing. A ring can run by itself or wait for your approval.</dd></div>
+        <div><dt>Finds</dt><dd>Pending updates, waiting reboots, end-of-life systems, and vulnerabilities in your container images, scanned with the bundled Trivy.</dd></div>
+        <div><dt>Schedules</dt><dd>Your own scripts, now, once, on a schedule or in the next maintenance window. Versioned, with secret parameters, inside the same safety net as patching.</dd></div>
+        <div><dt>Installs</dt><dd>Software from a zip package or winget on Windows, by package name on Linux. An optional module, off until you switch it on.</dd></div>
+        <div><dt>Reads</dt><dd>Yesterday's warnings and errors, reduced to patterns and explained by a model you choose: your own Ollama, or a hosted one. Also optional.</dd></div>
+        <div><dt>Tells you</dt><dd>Rollbacks, approvals and unreachable machines at once. Everything else in one short weekly mail.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-h">
+      <h2 id="how-h">It connects out. Nothing connects back.</h2>
+      <p class="lead">Liminal runs in one small VM and reaches your machines over SSH and the Proxmox API. Nothing is installed on Linux machines or Docker hosts. Windows gets one small helper, because Windows does not allow installing updates from a remote session.</p>
+
+      <div class="wire" role="img" aria-label="The Liminal VM connects out to the Proxmox node, to Linux and Windows guests, and to Docker hosts.">
+        <div class="wire-from"><strong>Liminal VM</strong><span>Debian, 2 vCPU, 2 GB RAM</span></div>
+        <div class="wire-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ul class="wire-to">
+          <li><strong>Proxmox node</strong><span>API token with only the rights patching needs</span></li>
+          <li><strong>Linux and Windows guests</strong><span>SSH, one key per machine</span></li>
+          <li><strong>Docker hosts</strong><span>The Docker API, over SSH</span></li>
+        </ul>
       </div>
 
-      <div class="features-grid">
-        <div class="feature-card feature-card-large">
-          <div class="feature-icon" style="--icon-color: var(--success);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Patching with a safety net</h3>
-          <p>Linux guests with apt or dnf, Windows guests, and Docker containers. A snapshot or a verified backup comes first, a health check comes after, and a failed check rolls the machine back. The version that failed is held back so it is not tried again by itself.</p>
-          <div class="feature-tags">
-            <span class="tag">Linux</span>
-            <span class="tag">Windows</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Proxmox snapshots</span>
-          </div>
-        </div>
-
-        <div class="feature-card feature-card-large">
-          <div class="feature-icon" style="--icon-color: var(--accent);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          </div>
-          <h3>Rings and policy</h3>
-          <p>Decide per ring how long an update waits, when it must be in, in which maintenance window it may run, and whether it runs by itself or waits for your approval. Every machine starts with a dry run that shows the plan and changes nothing.</p>
-          <div class="feature-tags">
-            <span class="tag">Delay</span>
-            <span class="tag">Deadline</span>
-            <span class="tag">Maintenance window</span>
-            <span class="tag">Dry run first</span>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" style="--icon-color: var(--info);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Inventory in one tree</h3>
-          <p>Proxmox nodes, VMs, LXC containers and Docker containers, matched to the machines you add. New and vanished guests are flagged.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" style="--icon-color: var(--danger);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <h3>Findings</h3>
-          <p>Pending updates, waiting reboots, end-of-life systems, security updates and vulnerabilities in container images, scanned with the bundled Trivy.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" style="--icon-color: var(--warning);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h3>Scheduler and script library</h3>
-          <p>Run a script now, once, on a schedule or in the next maintenance window, on single machines or on a whole ring. Scripts are versioned, secret parameters are sealed, and scripts run inside the same safety chain as patching.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" style="--icon-color: var(--success);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </div>
-          <h3>Software installation</h3>
-          <p>An optional module. On Windows from a zip package or from winget, on Linux by package name. Adding a package is one short form, then you pick machines and a schedule.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" style="--icon-color: var(--accent);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <h3>Log analysis with a model you choose</h3>
-          <p>An optional module. Once a day it collects warnings and errors from the machines you pick, reduces them to patterns and asks a language model what they mean: your own Ollama, an OpenAI-compatible endpoint, or Anthropic.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" style="--icon-color: var(--text2);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          <h3>Mail that matters</h3>
-          <p>Rollbacks, stopped jobs, approvals, unreachable machines and missed deadlines at once. Everything else in one short weekly summary.</p>
-        </div>
+      <div class="install" id="install">
+        <h3>Install it on a fresh Debian 12 or 13 VM</h3>
+        <pre><code>apt-get update &amp;&amp; apt-get install -y git
+git clone https://github.com/lundstream/Liminal-homelab /opt/liminal-homelab
+cd /opt/liminal-homelab
+./deploy/install.sh</code></pre>
+        <p>The script installs Docker, creates the keys and a TLS certificate, starts the app and sets up a daily database backup. Then add your first machine: preflight, dry run, patch.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Rollback screenshot -->
-  <section class="product-showcase dark-section" id="rollback">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge section-badge-danger">Rollback</div>
-        <h2>When an update breaks something,<br>you read about it afterwards</h2>
-        <p class="section-sub">The job page tells a rollback as one story: what went wrong, what the app did, and the check it ran again once the machine was back.</p>
-      </div>
-      <div class="screenshot-frame">
-        <div class="screenshot-bar">
-          <div class="screenshot-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="screenshot-url">liminal.lan/jobs</span>
-        </div>
-        <!-- SCREENSHOT 2: a rolled-back job, from a real run. Replace this block with <img src="images/rollback.png" ...> -->
-        <div class="screenshot-placeholder">Screenshot of a rolled-back job goes here</div>
-      </div>
-    </div>
-  </section>
+    <section class="section" id="trust" aria-labelledby="trust-h">
+      <h2 id="trust-h">A tool that can patch everything has to be careful with its keys.</h2>
+      <p class="lead">Liminal is for your LAN. Do not publish it to the internet.</p>
+      <ul class="trust">
+        <li><strong>Least privilege on Proxmox.</strong> Its own user and role, with only the rights that snapshots, rollback and backup need.</li>
+        <li><strong>You confirm every identity.</strong> TLS certificates and SSH host keys are shown for you to compare, then pinned.</li>
+        <li><strong>Secrets are sealed.</strong> Credentials are encrypted in the database, with a key that stays on the VM.</li>
+        <li><strong>Secrets stay out of logs.</strong> Job logs, mail and exports are redacted before they are written.</li>
+        <li><strong>Everything is audited.</strong> Every action and every approval is recorded with who did it.</li>
+        <li><strong>Modules ask first.</strong> Each optional module lists what it may do, and is off until you switch it on.</li>
+      </ul>
+    </section>
 
-  <!-- How it works -->
-  <section class="architecture" id="architecture">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">How it works</div>
-        <h2>It connects out.<br>Nothing connects back.</h2>
-        <p class="section-sub">Liminal runs in one dedicated VM and reaches your machines over SSH and the Proxmox API. Nothing is installed on Linux machines or Docker hosts. Windows gets one small helper, because Windows does not allow installing updates from a remote session.</p>
-      </div>
+    <section class="section status" id="status" aria-labelledby="status-h">
+      <h2 id="status-h">New, and honest about it.</h2>
+      <p class="lead">Liminal Homelab was built in November 2026. The repository keeps a verification log that says, check by check, what has run on real machines and what has only run against test doubles. Read it before you trust it with machines you care about.</p>
+      <p class="lead">Not in this version: patching the Proxmox nodes themselves. Their updates are shown, not applied.</p>
+    </section>
+  </main>
 
-      <div class="arch-diagram">
-        <div class="arch-node arch-server">
-          <div class="arch-node-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-          </div>
-          <h4>Liminal VM</h4>
-          <p>Debian with Docker</p>
-          <div class="arch-tech-tags">
-            <span>Node.js</span>
-            <span>PostgreSQL</span>
-            <span>Trivy</span>
-          </div>
-        </div>
-
-        <div class="arch-connections">
-          <div class="arch-line"></div>
-          <div class="arch-line"></div>
-          <div class="arch-line"></div>
-        </div>
-
-        <div class="arch-agents">
-          <div class="arch-node arch-agent">
-            <h4>Proxmox node</h4>
-            <p>API token with only the rights patching needs</p>
-          </div>
-          <div class="arch-node arch-agent">
-            <h4>Linux and Windows guests</h4>
-            <p>SSH with a key per machine</p>
-          </div>
-          <div class="arch-node arch-agent">
-            <h4>Docker hosts</h4>
-            <p>The Docker API, over SSH</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="deploy-options" id="install">
-        <div class="deploy-card">
-          <div class="deploy-icon">1</div>
-          <h4>A fresh Debian VM</h4>
-          <code class="deploy-code">2 vCPU &middot; 2 GB RAM &middot; 20 GB disk</code>
-          <p>Debian 12 or 13. Dedicated, because it holds the keys to everything else.</p>
-        </div>
-        <div class="deploy-card">
-          <div class="deploy-icon">2</div>
-          <h4>Clone and install</h4>
-          <code class="deploy-code">./deploy/install.sh</code>
-          <p>Installs Docker, creates the keys and a TLS certificate, starts the app and sets up a daily database backup.</p>
-        </div>
-        <div class="deploy-card">
-          <div class="deploy-icon">3</div>
-          <h4>Add your first machine</h4>
-          <code class="deploy-code">Preflight &rarr; Dry run &rarr; Patch</code>
-          <p>The preflight reads only, and every line it cannot pass says what to change and where.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Security -->
-  <section class="security-section" id="security">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge section-badge-success">Trust model</div>
-        <h2>A tool that can patch everything<br>must be careful with its keys</h2>
-        <p class="section-sub">Liminal is for your LAN. Do not publish it to the internet.</p>
-      </div>
-
-      <div class="security-grid">
-        <div class="security-item">
-          <div class="security-check">✓</div>
-          <div>
-            <h4>Least privilege on Proxmox</h4>
-            <p>Its own user and role, with only the rights snapshots, rollback and backup need</p>
-          </div>
-        </div>
-        <div class="security-item">
-          <div class="security-check">✓</div>
-          <div>
-            <h4>You confirm every identity</h4>
-            <p>TLS certificates and SSH host keys are shown for you to compare, then pinned</p>
-          </div>
-        </div>
-        <div class="security-item">
-          <div class="security-check">✓</div>
-          <div>
-            <h4>Secrets sealed at rest</h4>
-            <p>Credentials are encrypted in the database, with a key that stays on the VM</p>
-          </div>
-        </div>
-        <div class="security-item">
-          <div class="security-check">✓</div>
-          <div>
-            <h4>Secrets kept out of logs</h4>
-            <p>Job logs, mail and exports are redacted before they are written</p>
-          </div>
-        </div>
-        <div class="security-item">
-          <div class="security-check">✓</div>
-          <div>
-            <h4>Everything audited</h4>
-            <p>Every action and every approval is recorded with who did it</p>
-          </div>
-        </div>
-        <div class="security-item">
-          <div class="security-check">✓</div>
-          <div>
-            <h4>Modules ask for permissions</h4>
-            <p>Each optional module lists what it may do, and is off until you switch it on</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Status -->
-  <section class="data-section" id="status">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">Status</div>
-        <h2>New, and honest about it</h2>
-        <p class="section-sub">Liminal Homelab was built in November 2026. The repository keeps a verification log that says, check by check, what has run on real machines and what has only run against test doubles. Read it before you trust it with machines you care about.</p>
-      </div>
-
-      <div class="data-grid">
-        <div class="data-category">
-          <h4>Patches today</h4>
-          <ul>
-            <li>Linux guests (apt, dnf)</li>
-            <li>Windows guests</li>
-            <li>Docker containers</li>
-          </ul>
-        </div>
-        <div class="data-category">
-          <h4>Safety net</h4>
-          <ul>
-            <li>Proxmox snapshot</li>
-            <li>Verified backup as fallback</li>
-            <li>Previous image for containers</li>
-          </ul>
-        </div>
-        <div class="data-category">
-          <h4>Optional modules</h4>
-          <ul>
-            <li>Log analysis</li>
-            <li>Software installation</li>
-          </ul>
-        </div>
-        <div class="data-category">
-          <h4>Not in this version</h4>
-          <ul>
-            <li>Patching the Proxmox nodes themselves</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta">
-    <div class="container">
-      <div class="cta-inner">
-        <div class="cta-glow"></div>
-        <h2>Free to use.<br>Yours to run.</h2>
-        <p>No account, no telemetry, no licence key. One VM on your own hardware.</p>
-        <div class="hero-actions">
-          <a href="https://github.com/lundstream/Liminal-homelab" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-            Get it on GitHub
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="https://discord.gg/NpwsJqhfxF" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">Join the Discord</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="logo.svg" alt="Liminal" class="brand-logo">
-        <span class="brand-text">Liminal Homelab</span>
-        <span class="footer-by">by PostLiminal Systems</span>
+    <div class="footer-inner">
+      <p class="footer-big">Sleep through patch night.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/lundstream/Liminal-homelab">Get it on GitHub</a>
+        <a class="btn btn-line" href="https://discord.gg/NpwsJqhfxF">Join the Discord</a>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/lundstream/Liminal-homelab" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://discord.gg/NpwsJqhfxF" target="_blank" rel="noopener">Discord</a>
-        <a href="mailto:info@lundstream.net">Contact</a>
-      </div>
-      <div class="footer-copy">&copy; 2026 PostLiminal Systems.</div>
+      <p class="fine">Liminal Homelab by PostLiminal Systems, 2026. <a href="mailto:info@lundstream.net">info@lundstream.net</a></p>
     </div>
   </footer>
 

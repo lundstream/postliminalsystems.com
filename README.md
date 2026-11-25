@@ -22,11 +22,13 @@ npx serve public
 
 ```
 public/
-  index.html    — Single page about Liminal Homelab
-  style.css     — Styles (matches Liminal's dark design language)
-  app.js        — Scroll animations & mobile nav
-  images/       — Product screenshots (overview.png and rollback.png replace the two placeholders in index.html)
-nginx.conf      — Production nginx config with security headers
-Dockerfile      — nginx:alpine container
+  index.html    Single page about Liminal Homelab
+  style.css     Styles: one flat jade hero, paper sections, a dark footer
+  app.js        One interaction: the headline plays on load and on click
+  fonts/        Self-hosted fonts (SIL Open Font License, see fonts/OFL.txt)
+nginx.conf      Production nginx config with security headers
+Dockerfile      nginx:alpine container
 docker-compose.yml
 ```
+
+No third-party requests: fonts are served from this site.
