@@ -135,9 +135,8 @@ a{color:inherit}
 .passage-alt-label{position:absolute;left:calc(50% + 14px);top:58px;font-size:.9rem;color:var(--muted);white-space:nowrap}
 .passage-token{position:absolute;top:2px;left:4%;width:60px;height:60px;margin-left:-30px}
 .tok{position:absolute;inset:12px;width:36px;height:36px;opacity:0;scale:.25}
-.t-warn,.t-check,.t-broken,.t-undo,.t-logo{background:var(--midnight);border-radius:50%;box-shadow:0 0 0 8px var(--midnight)}
-.t-warn{color:var(--flare);border-radius:8px} .t-check{color:var(--aurora)} .t-broken{color:var(--flare)} .t-undo{color:var(--dawn)}
-.t-logo{color:var(--star);inset:7px 0;width:60px;height:46px;border-radius:0}
+.t-warn{color:var(--flare)} .t-check{color:var(--aurora)} .t-broken{color:var(--flare)} .t-undo{color:var(--dawn)}
+.t-logo{color:var(--star);inset:7px 0;width:60px;height:46px}
 .t-dot{inset:23px;width:14px;height:14px;border-radius:50%;background:var(--flare)}
 .passage-note{margin:10px 0 0;color:var(--muted);max-width:62ch}
 @media (prefers-reduced-motion:no-preference){
