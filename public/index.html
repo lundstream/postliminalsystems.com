@@ -64,8 +64,8 @@
       </ol>
 
       <figure class="shot">
-        <img src="images/rollback.png" width="1360" height="1010" loading="lazy" alt="The job page of a rolled-back patch job: the health check failed on the third attempt, the app rolled the VM back to its snapshot and checked again, and the header says the machine is back in its earlier state and healthy.">
-        <figcaption>Not an example: a patch job on a lab VM, 25 November 2026. The health check failed after the update, and Liminal put the machine back by itself in under four minutes.</figcaption>
+        <img src="images/rollback.png" width="1360" height="1030" loading="lazy" alt="The job page of a rolled-back patch job: the health check failed on the third attempt, the app restored the VM from its backup and checked again, and the header says the machine is back in its earlier state and healthy.">
+        <figcaption>Not an example: a patch job on a lab VM whose storage cannot snapshot, 26 November 2026. The health check failed after the update, and Liminal restored the machine from its backup by itself in about four minutes.</figcaption>
       </figure>
     </section>
 
@@ -90,6 +90,11 @@
     <section class="section" id="does" aria-labelledby="does-h">
       <h2 id="does-h">One verdict first. Details when you want them.</h2>
       <p class="lead">The overview answers one question before anything else: is everything on plan, or does something need you?</p>
+
+      <figure class="shot">
+        <img src="images/overview.png" width="1360" height="1112" loading="lazy" alt="The overview of a lab with six machines: the verdict says five things need attention and lists them with a link each, and an activity strip shows two days of patches, rollbacks and findings.">
+        <figcaption>The overview of the lab in the middle of a day of deliberate failures. On a quiet day the top line reads: Everything is on plan.</figcaption>
+      </figure>
 
       <dl class="does">
         <div><dt>Patches</dt><dd>Linux guests with apt or dnf, Windows guests, and Docker containers. A snapshot or a verified backup first, a health check after, a rollback when the check fails.</dd></div>
