@@ -23,8 +23,10 @@ npx serve public
 ```
 public/
   index.html    Single page about Liminal Homelab
-  style.css     Styles: one flat jade hero, paper sections, a dark footer
-  app.js        One interaction: the headline plays on load and on click
+  style.css     Styles: the page is one night, midnight at the top and morning at the bottom
+  app.js        One interaction: the mark plays on load and on click
+  logo.svg      The mark, redrawn as clean vector (one colour, currentColor)
+  favicon.svg
   fonts/        Self-hosted fonts (SIL Open Font License, see fonts/OFL.txt)
 nginx.conf      Production nginx config with security headers
 Dockerfile      nginx:alpine container

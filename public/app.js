@@ -1,13 +1,14 @@
-/* Liminal Homelab, the website. One interaction: the headline plays once on load and again on click. */
+/* Liminal Homelab, the website. One interaction: the mark plays once on load and again on click. */
 (function () {
   'use strict';
-  var h = document.getElementById('headline');
-  if (!h) return;
+  var hero = document.getElementById('top');
+  var mark = document.getElementById('mark');
+  if (!hero || !mark) return;
   function play() {
-    h.classList.remove('play');
-    void h.offsetWidth; // restart the animation
-    h.classList.add('play');
+    hero.classList.remove('play');
+    void hero.offsetWidth; // restart the animation
+    hero.classList.add('play');
   }
-  h.addEventListener('click', play);
+  mark.addEventListener('click', play);
   play();
 })();
