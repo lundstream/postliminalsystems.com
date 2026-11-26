@@ -1,6 +1,6 @@
 # PostLiminal Systems — Website
 
-Marketing website for [Liminal](https://github.com/lundstream/Liminal) at **postliminalsystems.com**.
+Website for [Liminal Homelab](https://github.com/lundstream/Liminal-homelab) at **postliminalsystems.com**.
 
 ## Run with Docker
 
@@ -22,11 +22,16 @@ npx serve public
 
 ```
 public/
-  index.html    — Single-page marketing site
-  style.css     — Styles (matches Liminal's dark design language)
-  app.js        — Scroll animations & mobile nav
-  images/       — Product screenshots
-nginx.conf      — Production nginx config with security headers
-Dockerfile      — nginx:alpine container
+  index.html    Single page about Liminal Homelab
+  style.css     Styles: the page is one night, midnight at the top and morning at the bottom
+  app.js        One interaction: the mark plays on load and on click
+  logo.svg      The mark, redrawn as clean vector (one colour, currentColor)
+  favicon.svg
+  images/       Real screenshots from the lab (rollback, identity, preflight) and og.png (link preview)
+  fonts/        Self-hosted fonts (SIL Open Font License, see fonts/OFL.txt)
+nginx.conf      Production nginx config with security headers
+Dockerfile      nginx:alpine container
 docker-compose.yml
 ```
+
+No third-party requests: fonts are served from this site.
