@@ -73,14 +73,16 @@
       <h2 id="name-h">From vulnerable to verified.</h2>
       <p class="lead">Liminal means in between. Every update puts a machine in between for a few minutes: no longer the old version, not yet proven on the new one. That is where things break, and it is where Liminal works.</p>
 
-      <div class="passage" role="img" aria-label="A band in three parts. Left, vulnerable: old versions with known holes. Middle, liminal: snapshot, patch, health check. Right, verified: patched, checked, healthy. An arrow under the band leads from the middle back to the left: undo, when the check fails.">
+      <div class="passage" role="img" aria-label="A band in three parts. Left, vulnerable: old versions with known holes. Middle, liminal: snapshot, patch, health check. Right, verified: patched, checked, healthy. Under the band a dot crosses from left to right; now and then it stops in the middle, turns red and goes back to the left.">
         <div class="passage-band">
           <div class="p-from"><strong>Vulnerable</strong><span>Old versions, known holes</span></div>
-          <div class="p-mid"><strong>liminal</strong><ol><li>Snapshot</li><li>Patch</li><li>Health check</li></ol></div>
+          <div class="p-mid"><strong>liminal</strong><span>Snapshot, patch, health check</span></div>
           <div class="p-to"><strong>Verified</strong><span>Patched, checked, healthy</span></div>
         </div>
-        <div class="passage-back"><span>Undo, back to the snapshot, when the check fails</span></div>
+        <div class="passage-track"><i class="passage-dot"></i></div>
       </div>
+
+      <p class="passage-note">Most updates pass straight through. When the health check fails, the machine goes back to its snapshot.</p>
 
       <p class="lead passage-line">Don't just patch. Know it still works.</p>
     </section>
@@ -128,6 +130,16 @@
       <h2 id="why-h">You could build this yourself.</h2>
       <p class="lead">Many of us have: a playbook or a cron job for the updates, a script that takes the snapshot first, another that checks the service afterwards, and a note to self about rolling back. It works until the night it matters, when one piece did not run.</p>
       <p class="lead">Liminal is that chain as one thing. The snapshot, the update, the health check and the rollback are one job with one log, and one page tells you whether anything needs you. If your own setup already does all of that, keep it.</p>
+
+      <div class="pieces" role="img" aria-label="On the left, four separate pieces that each have to run: a cron job, a snapshot script, a check script and a note to self about rolling back. On the right, the same four steps as one job with one log.">
+        <div class="pieces-loose">
+          <span>cron job</span><span>snapshot script</span><span>check script</span><span>note to self: roll back</span>
+        </div>
+        <div class="pieces-one">
+          <ol><li>Snapshot</li><li>Update</li><li>Health check</li><li>Roll back, if needed</li></ol>
+          <p>One job, one log</p>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="trust" aria-labelledby="trust-h">
@@ -141,6 +153,11 @@
         <li><strong>Everything is audited.</strong> Every action and every approval is recorded with who did it.</li>
         <li><strong>Modules ask first.</strong> Each optional module lists what it may do, and is off until you switch it on.</li>
       </ul>
+    
+      <figure class="shot shot-narrow">
+        <img src="images/identity.png" width="820" height="581" loading="lazy" alt="A connection test that stopped: the host key of a machine is different from the one trusted before, and the dialog asks to compare the fingerprint on the machine before replacing the trusted identity.">
+        <figcaption>From the lab, 25 November 2026: a machine's host key had changed, and Liminal stopped until a person had compared the fingerprint.</figcaption>
+      </figure>
     </section>
 
     <section class="section" id="free" aria-labelledby="free-h">
@@ -175,6 +192,11 @@ cd /opt/liminal-homelab
 ./deploy/install.sh</code></pre>
         <p>The script installs Docker, creates the keys and a TLS certificate, starts the app and sets up a daily database backup. Then add your first machine: preflight, dry run, patch.</p>
       </div>
+    
+      <figure class="shot shot-narrow">
+        <img src="images/preflight.png" width="820" height="850" loading="lazy" alt="The preflight of a Linux machine: every line ticked, from SSH and sudo to token privileges, snapshot support and free space, under the verdict Ready for a patch job, nothing was changed on the target.">
+        <figcaption>The first thing to run on a new machine: the preflight. It reads only, and every line it cannot pass says what to change and where.</figcaption>
+      </figure>
     </section>
   </main>
 

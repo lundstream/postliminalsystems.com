@@ -118,7 +118,7 @@ a{color:inherit}
 
 /* The name, drawn: one band from night to morning, and the way back */
 .passage{margin:44px 0 0}
-.passage-band{display:grid;grid-template-columns:1fr 1.25fr 1fr;border-radius:16px;border:1px solid var(--line);overflow:hidden;
+.passage-band{display:grid;grid-template-columns:1fr 1.25fr 1fr;border-radius:16px;overflow:hidden;
   background:linear-gradient(90deg,var(--midnight) 0%,#1D2152 22%,#3B3478 40%,#7A5290 54%,#C9788A 68%,#F4B08A 82%,var(--dawn) 100%)}
 .passage-band > div{padding:28px 24px 30px;display:flex;flex-direction:column;gap:6px;min-height:150px;justify-content:center}
 .passage-band strong{font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2}
@@ -126,21 +126,63 @@ a{color:inherit}
 .p-from{color:var(--star)} .p-from span{color:var(--muted)}
 .p-mid{color:#fff;text-align:center;align-items:center}
 .p-mid strong{font-weight:800;font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.01em}
-.p-mid ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;font-size:.98rem}
-.p-mid li + li::before{content:"";display:inline-block;width:18px;height:2px;background:currentColor;opacity:.7;vertical-align:middle;margin:0 9px}
+.p-mid span{font-size:1rem}
 .p-to{color:var(--ink);text-align:right} .p-to span{color:#4A3A4E}
-.passage-back{position:relative;margin:0 0 0 10%;width:46%;height:46px;border:2px solid var(--flare);border-top:0;border-radius:0 0 14px 14px}
-.passage-back::before{content:"";position:absolute;left:-7px;top:-2px;width:12px;height:12px;border-left:2px solid var(--flare);border-top:2px solid var(--flare);transform:rotate(45deg)}
-.passage-back span{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:var(--midnight);padding:0 12px;color:var(--flare);font-size:.95rem;white-space:nowrap}
+.passage-track{position:relative;height:26px;margin:14px 0 0}
+.passage-track::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:var(--line)}
+.passage-dot{position:absolute;top:6px;left:4%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--moon);display:none}
+.passage-note{margin:10px 0 0;color:var(--muted);max-width:62ch}
+@media (prefers-reduced-motion:no-preference){
+  .passage-dot{display:block;animation:cross 15s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.passage-track{display:none}}
+/* Two updates pass; the third fails its check and goes back. */
+@keyframes cross{
+  0%{left:4%;opacity:0;background:var(--moon);transform:none}
+  3%{left:4%;opacity:1;background:var(--moon)}
+  21%{left:96%;background:var(--moon)}
+  23%,29%{left:96%;opacity:1;background:var(--aurora)}
+  32%{left:96%;opacity:0;background:var(--aurora)}
+  33%{left:4%;opacity:0;background:var(--moon)}
+  36%{left:4%;opacity:1;background:var(--moon)}
+  54%{left:96%;background:var(--moon)}
+  56%,62%{left:96%;opacity:1;background:var(--aurora)}
+  65%{left:96%;opacity:0;background:var(--aurora)}
+  66%{left:4%;opacity:0;background:var(--moon)}
+  69%{left:4%;opacity:1;background:var(--moon)}
+  78%{left:50%;background:var(--moon);transform:none}
+  80%{left:50%;background:var(--flare);transform:scale(1.7)}
+  83%{left:50%;background:var(--flare);transform:scale(1.1)}
+  85%{left:50%;background:var(--flare);transform:scale(1.7)}
+  87%{left:50%;background:var(--flare);transform:none}
+  95%{left:4%;opacity:1;background:var(--flare)}
+  98%{left:4%;opacity:1;background:var(--moon)}
+  100%{left:4%;opacity:0;background:var(--moon)}
+}
 .passage-line{margin-top:44px;color:var(--star);font-family:var(--display);font-weight:700;font-size:1.4rem}
 @media (max-width:720px){
   .passage-band{grid-template-columns:1fr;background:linear-gradient(180deg,var(--midnight) 0%,#1D2152 22%,#3B3478 40%,#7A5290 54%,#C9788A 68%,#F4B08A 82%,var(--dawn) 100%)}
   .passage-band > div{min-height:110px}
   .p-to{text-align:left}
-  .passage-back{margin:14px 0 0;width:auto;height:auto;border:0;border-left:2px solid var(--flare);border-radius:0;padding:2px 0 2px 14px}
-  .passage-back::before{display:none}
-  .passage-back span{position:static;transform:none;background:none;padding:0;white-space:normal}
+  .passage-track{display:none}
 }
+
+.shot-narrow{max-width:820px}
+
+/* Four loose pieces, or one job */
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,72px);align-items:center;margin:48px 0 0;max-width:860px}
+.pieces-loose{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.pieces-loose span{font-family:var(--mono);font-size:.95rem;color:var(--muted);border:1.5px dashed var(--muted);border-radius:10px;padding:10px 14px}
+.pieces-loose span:nth-child(1){transform:rotate(-3deg)}
+.pieces-loose span:nth-child(2){transform:rotate(2deg);margin-left:22%}
+.pieces-loose span:nth-child(3){transform:rotate(-1.5deg);margin-left:6%}
+.pieces-loose span:nth-child(4){transform:rotate(3deg);margin-left:28%}
+.pieces-one{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 20px 14px}
+.pieces-one ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.pieces-one li{counter-increment:s;padding:10px 0;border-bottom:1px solid var(--line)}
+.pieces-one li::before{content:counter(s) ".";font-family:var(--mono);color:var(--muted);display:inline-block;width:2em}
+.pieces-one p{margin:12px 0 0;font-family:var(--display);font-weight:700;color:var(--aurora)}
+@media (max-width:600px){.pieces{grid-template-columns:1fr}.pieces-loose span{margin-left:0!important}}
 
 /* What it does: a verb, then what it means */
 .does{margin:44px 0 0;border-top:2px solid var(--star)}
