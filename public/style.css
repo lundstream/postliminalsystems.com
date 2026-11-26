@@ -130,28 +130,34 @@ a{color:inherit}
 .p-to{color:var(--ink);text-align:right} .p-to span{color:#4A3A4E}
 .passage-track{position:relative;height:64px;margin:10px 0 0}
 .passage-track::before{content:"";position:absolute;left:0;right:0;top:31px;height:2px;background:var(--line)}
-.passage-token{position:absolute;top:2px;left:4%;width:60px;height:60px;margin-left:-30px;border-radius:50%;background:var(--midnight)}
-.tok{position:absolute;inset:12px;width:36px;height:36px;opacity:0}
+.passage-token{position:absolute;top:2px;left:4%;width:60px;height:60px;margin-left:-30px}
+.tok{position:absolute;inset:12px;width:36px;height:36px;opacity:0;scale:.25}
+.t-virus,.t-check,.t-broken,.t-undo,.t-logo{background:var(--midnight);border-radius:50%;box-shadow:0 0 0 8px var(--midnight)}
 .t-virus{color:var(--flare)} .t-check{color:var(--aurora)} .t-broken{color:var(--flare)} .t-undo{color:var(--dawn)}
-.t-logo{color:var(--star);inset:7px 0;width:60px;height:46px}
+.t-logo{color:var(--star);inset:7px 0;width:60px;height:46px;border-radius:0}
+.t-dot{inset:23px;width:14px;height:14px;border-radius:50%;background:var(--flare)}
 .passage-note{margin:10px 0 0;color:var(--muted);max-width:62ch}
 @media (prefers-reduced-motion:no-preference){
   .passage-token{animation:tok-pos 18s linear infinite}
   .t-virus{animation:tok-virus 18s linear infinite}
-  .t-logo{animation:tok-logo 18s linear infinite,tok-spin 2.2s linear infinite}
+  .t-logo{animation:tok-logo 18s linear infinite,tok-pulse 1.1s ease-in-out infinite alternate}
   .t-check{animation:tok-check 18s linear infinite}
   .t-broken{animation:tok-broken 18s linear infinite}
   .t-undo{animation:tok-undo 18s linear infinite}
+  .t-dot{animation:tok-dot 18s linear infinite,tok-dotc 18s step-end infinite}
 }
 @media (prefers-reduced-motion:reduce){.passage-track{display:none}}
-/* Two updates pass; the third breaks in the middle and is rolled back. Generated: positions and one opacity track per icon. */
-@keyframes tok-spin{to{transform:rotate(360deg)}}
-@keyframes tok-pos{0.00%{left:4%}0.05%{left:4%}4.00%{left:4%}11.00%{left:50%}21.00%{left:50%}28.00%{left:96%}32.60%{left:96%}32.65%{left:4%}33.38%{left:4%}37.33%{left:4%}44.33%{left:50%}54.33%{left:50%}61.33%{left:96%}65.93%{left:96%}65.98%{left:4%}66.72%{left:4%}70.67%{left:4%}77.67%{left:50%}89.67%{left:50%}95.67%{left:4%}100.00%{left:4%}}
-@keyframes tok-virus{0.00%{opacity:0}0.20%{opacity:0}0.80%{opacity:1}11.00%{opacity:1}11.60%{opacity:0}33.53%{opacity:0}34.13%{opacity:1}44.33%{opacity:1}44.93%{opacity:0}66.87%{opacity:0}67.47%{opacity:1}77.67%{opacity:1}78.27%{opacity:0}100.00%{opacity:0}}
-@keyframes tok-logo{0.00%{opacity:0}11.00%{opacity:0}11.60%{opacity:1}28.00%{opacity:1}28.60%{opacity:0}44.33%{opacity:0}44.93%{opacity:1}61.33%{opacity:1}61.93%{opacity:0}77.67%{opacity:0}78.27%{opacity:1}85.67%{opacity:1}86.27%{opacity:0}100.00%{opacity:0}}
-@keyframes tok-check{0.00%{opacity:0}28.00%{opacity:0}28.60%{opacity:1}31.80%{opacity:1}32.40%{opacity:0}61.33%{opacity:0}61.93%{opacity:1}65.13%{opacity:1}65.73%{opacity:0}100.00%{opacity:0}}
-@keyframes tok-broken{0.00%{opacity:0}85.67%{opacity:0}86.27%{opacity:1}95.67%{opacity:1}96.27%{opacity:0}100.00%{opacity:0}}
-@keyframes tok-undo{0.00%{opacity:0}95.67%{opacity:0}96.27%{opacity:1}98.87%{opacity:1}99.47%{opacity:0}100.00%{opacity:0}}
+/* A dot travels the line and opens into an icon at each stop. Two updates pass; the third breaks in the middle
+   and is rolled back. Generated: one position track, one opacity-and-scale track per icon, one colour track for the dot. */
+@keyframes tok-pulse{from{transform:scale(.92)}to{transform:scale(1.12)}}
+@keyframes tok-pos{0.00%{left:4%}0.05%{left:4%}5.00%{left:4%}11.00%{left:50%}21.00%{left:50%}27.00%{left:96%}32.60%{left:96%}32.65%{left:4%}33.38%{left:4%}38.33%{left:4%}44.33%{left:50%}54.33%{left:50%}60.33%{left:96%}65.93%{left:96%}65.98%{left:4%}66.72%{left:4%}71.67%{left:4%}77.67%{left:50%}88.67%{left:50%}94.67%{left:4%}100.00%{left:4%}}
+@keyframes tok-virus{0.00%{opacity:0;scale:0.25}0.10%{opacity:0;scale:0.25}0.80%{opacity:1;scale:1}4.00%{opacity:1;scale:1}4.70%{opacity:0;scale:0.25}33.43%{opacity:0;scale:0.25}34.13%{opacity:1;scale:1}37.33%{opacity:1;scale:1}38.03%{opacity:0;scale:0.25}66.77%{opacity:0;scale:0.25}67.47%{opacity:1;scale:1}70.67%{opacity:1;scale:1}71.37%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-logo{0.00%{opacity:0;scale:0.25}10.90%{opacity:0;scale:0.25}11.60%{opacity:1;scale:1}20.00%{opacity:1;scale:1}20.70%{opacity:0;scale:0.25}44.23%{opacity:0;scale:0.25}44.93%{opacity:1;scale:1}53.33%{opacity:1;scale:1}54.03%{opacity:0;scale:0.25}77.57%{opacity:0;scale:0.25}78.27%{opacity:1;scale:1}83.27%{opacity:1;scale:1}83.97%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-check{0.00%{opacity:0;scale:0.25}26.90%{opacity:0;scale:0.25}27.60%{opacity:1;scale:1}31.60%{opacity:1;scale:1}32.30%{opacity:0;scale:0.25}60.23%{opacity:0;scale:0.25}60.93%{opacity:1;scale:1}64.93%{opacity:1;scale:1}65.63%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-broken{0.00%{opacity:0;scale:0.25}83.27%{opacity:0;scale:0.25}83.97%{opacity:1;scale:1}87.67%{opacity:1;scale:1}88.37%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-undo{0.00%{opacity:0;scale:0.25}94.57%{opacity:0;scale:0.25}95.27%{opacity:1;scale:1}98.67%{opacity:1;scale:1}99.37%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-dot{0.00%{opacity:0;scale:0.25}4.00%{opacity:0;scale:0.25}4.70%{opacity:1;scale:1}10.90%{opacity:1;scale:1}11.60%{opacity:0;scale:0.25}20.00%{opacity:0;scale:0.25}20.70%{opacity:1;scale:1}26.90%{opacity:1;scale:1}27.60%{opacity:0;scale:0.25}37.33%{opacity:0;scale:0.25}38.03%{opacity:1;scale:1}44.23%{opacity:1;scale:1}44.93%{opacity:0;scale:0.25}53.33%{opacity:0;scale:0.25}54.03%{opacity:1;scale:1}60.23%{opacity:1;scale:1}60.93%{opacity:0;scale:0.25}70.67%{opacity:0;scale:0.25}71.37%{opacity:1;scale:1}77.57%{opacity:1;scale:1}78.27%{opacity:0;scale:0.25}87.67%{opacity:0;scale:0.25}88.37%{opacity:1;scale:1}94.57%{opacity:1;scale:1}95.27%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-dotc{0.00%{background:var(--flare)}15.00%{background:var(--flare)}15.10%{background:var(--star)}33.00%{background:var(--star)}33.33%{background:var(--flare)}48.33%{background:var(--flare)}48.43%{background:var(--star)}66.33%{background:var(--star)}66.77%{background:var(--flare)}100.00%{background:var(--flare)}}
 .passage-line{margin-top:44px;color:var(--star);font-family:var(--display);font-weight:700;font-size:1.4rem}
 @media (max-width:720px){
   .passage-band{grid-template-columns:1fr;background:linear-gradient(180deg,var(--midnight) 0%,#1D2152 22%,#3B3478 40%,#7A5290 54%,#C9788A 68%,#F4B08A 82%,var(--dawn) 100%)}
