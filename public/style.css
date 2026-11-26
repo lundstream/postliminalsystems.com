@@ -49,10 +49,14 @@ a{color:inherit}
 .nav-links a:not(.btn){text-decoration:none;color:var(--muted)}
 .nav-links a:not(.btn):hover{color:var(--star)}
 .nav .btn{min-height:40px;padding:0 16px;white-space:nowrap}
-@media (max-width:860px){.nav-links a:not(.btn){display:none}}
+@media (max-width:860px){
+  .nav{flex-wrap:wrap;row-gap:10px}
+  .nav-links{order:3;width:100%;justify-content:space-between;gap:10px;font-size:.92rem}
+  .nav-links .btn{display:none}
+}
 
 .hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:var(--max);margin:0 auto;width:100%;padding:8px var(--pad) 56px}
-.mark{width:min(72vw,430px,46svh);cursor:pointer;color:var(--moon);margin-bottom:8px}
+.mark{width:min(72vw,430px,46svh);cursor:pointer;color:var(--moon);margin-bottom:8px;padding:0;border:0;background:none;font:inherit;border-radius:24px}
 .mark svg{display:block;width:100%;height:auto;overflow:visible}
 .mark .body{transform-box:fill-box;transform-origin:center}
 .headline{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.01em;margin:0 0 .45em}
@@ -107,6 +111,11 @@ a{color:inherit}
 .nightlog .you h3,.nightlog .you time{color:var(--dawn)}
 @media (max-width:560px){.nightlog li{grid-template-columns:1fr;gap:4px}}
 
+/* A real screenshot of the app, which is light: framed, not blended in */
+.shot{margin:56px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(4,8,28,.55)}
+.shot figcaption{margin-top:14px;color:var(--muted);max-width:62ch}
+
 /* What it does: a verb, then what it means */
 .does{margin:44px 0 0;border-top:2px solid var(--star)}
 .does > div{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -127,8 +136,7 @@ a{color:inherit}
 .wire-to li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 @media (max-width:720px){.wire{grid-template-columns:1fr;gap:18px}.wire-lines{display:none}}
 
-.install{margin:56px 0 0;max-width:54rem}
-.install h3{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.2;margin:0 0 .6em}
+.install{margin:36px 0 0;max-width:54rem}
 .install pre{margin:0 0 16px;background:#0C1230;border:1px solid var(--line);color:var(--star);border-radius:14px;padding:20px 22px;overflow-x:auto}
 .install code{font-family:var(--mono);font-size:.92rem;line-height:1.7}
 .install p{margin:0;color:var(--muted)}

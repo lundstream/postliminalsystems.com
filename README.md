@@ -27,6 +27,7 @@ public/
   app.js        One interaction: the mark plays on load and on click
   logo.svg      The mark, redrawn as clean vector (one colour, currentColor)
   favicon.svg
+  images/       rollback.png (a real job page from the lab) and og.png (link preview)
   fonts/        Self-hosted fonts (SIL Open Font License, see fonts/OFL.txt)
 nginx.conf      Production nginx config with security headers
 Dockerfile      nginx:alpine container
