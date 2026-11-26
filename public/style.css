@@ -131,8 +131,8 @@ a{color:inherit}
 .passage-track{position:relative;height:92px;margin:10px 0 0}
 .passage-track::before{content:"";position:absolute;left:0;right:0;top:31px;height:2px;background:var(--line)}
 /* The other way: a dashed line back from the middle, used only when the check fails */
-.passage-alt{position:absolute;left:4%;width:46%;top:31px;height:24px;border:2px dashed color-mix(in srgb,var(--flare) 55%,transparent);border-top:0;border-radius:0 0 12px 12px}
-.passage-alt-label{position:absolute;left:calc(50% + 14px);top:58px;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.passage-alt{position:absolute;left:4%;width:46%;top:31px;height:24px;border:2px dashed color-mix(in srgb,var(--flare) 55%,transparent);border-top:0;border-radius:0 0 12px 12px;opacity:0}
+.passage-alt-label{position:absolute;left:calc(50% + 14px);top:58px;font-size:.9rem;color:var(--muted);white-space:nowrap;opacity:0}
 .passage-token{position:absolute;top:2px;left:4%;width:60px;height:60px;margin-left:-30px}
 .tok{position:absolute;inset:12px;width:36px;height:36px;opacity:0;scale:.25}
 .t-warn{color:var(--flare)} .t-check{color:var(--aurora)} .t-broken{color:var(--flare)} .t-undo{color:var(--dawn)}
@@ -147,10 +147,13 @@ a{color:inherit}
   .t-broken{animation:tok-broken 24s linear infinite}
   .t-undo{animation:tok-undo 24s linear infinite}
   .t-dot{animation:tok-dot 24s linear infinite,tok-dotc 24s step-end infinite}
+  .passage-alt,.passage-alt-label{animation:tok-altline 24s linear infinite}
 }
 @media (prefers-reduced-motion:reduce){.passage-track{display:none}}
 /* A dot travels the line and opens into an icon at each stop. Three runs pass; on the fourth the check fails and it takes the dashed line back.
    Generated: one position track, one track for the detour, one opacity-and-scale track per icon, one colour track for the dot. */
+/* The way back is drawn only while it is used: from the moment the mark has turned into the broken sign until the undo arrow fades. */
+@keyframes tok-altline{0%,89.80%{opacity:0}90.80%,98.60%{opacity:1}99.50%,100%{opacity:0}}
 @keyframes tok-pulse{from{transform:scale(.92)}to{transform:scale(1.12)}}
 @keyframes tok-pos{0.00%{left:4%}0.04%{left:4%}3.75%{left:4%}8.25%{left:50%}15.75%{left:50%}20.25%{left:96%}24.45%{left:96%}24.49%{left:4%}25.04%{left:4%}28.75%{left:4%}33.25%{left:50%}40.75%{left:50%}45.25%{left:96%}49.45%{left:96%}49.49%{left:4%}50.04%{left:4%}53.75%{left:4%}58.25%{left:50%}65.75%{left:50%}70.25%{left:96%}74.45%{left:96%}74.49%{left:4%}75.04%{left:4%}78.75%{left:4%}83.25%{left:50%}91.95%{left:50%}96.00%{left:4%}100.00%{left:4%}}
 @keyframes tok-alt{0.00%{translate:0 0px}91.20%{translate:0 0px}91.95%{translate:0 22px}96.00%{translate:0 22px}96.60%{translate:0 0px}100.00%{translate:0 0px}}
