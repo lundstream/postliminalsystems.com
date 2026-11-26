@@ -145,6 +145,7 @@ a{color:inherit}
 .trust{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 48px;border-top:2px solid var(--star)}
 .trust li{padding:18px 0;border-bottom:1px solid var(--line);color:var(--moon)}
 .trust strong{color:var(--star);font-weight:600}
+.trust a{color:var(--star);text-underline-offset:3px}
 
 /* Morning */
 .dawn{height:clamp(220px,38vw,420px);margin-top:clamp(72px,11vw,128px);
