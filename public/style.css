@@ -123,6 +123,11 @@ a{color:inherit}
 .does dd{margin:0;max-width:60ch;color:var(--moon)}
 @media (max-width:560px){.does > div{grid-template-columns:1fr;gap:6px}}
 
+.road-h{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.2;margin:44px 0 0}
+.does.road{margin-top:18px}
+.does.road dt{font-size:clamp(1.2rem,2.2vw,1.5rem)}
+.road-note{margin-top:16px;color:var(--muted)}
+
 /* How it works */
 .wire{display:grid;grid-template-columns:minmax(12rem,17rem) 5rem 1fr;align-items:center;margin:44px 0 0}
 .wire strong{display:block;font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1.25}
