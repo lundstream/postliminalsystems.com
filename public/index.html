@@ -83,6 +83,14 @@
         <div><dt>Reads</dt><dd>Yesterday's warnings and errors, reduced to patterns and explained by a model you choose: your own Ollama, or a hosted one. Also optional.</dd></div>
         <div><dt>Tells you</dt><dd>Rollbacks, approvals and unreachable machines at once. Everything else in one short weekly mail.</dd></div>
       </dl>
+
+      <h3 class="road-h">What undo means, by kind of machine</h3>
+      <dl class="does road">
+        <div><dt>A guest on Proxmox</dt><dd>A VM or an LXC container, Linux or Windows. A Proxmox snapshot is taken before the change and checked to exist. Rolling back returns the whole machine to that moment.</dd></div>
+        <div><dt>Storage without snapshots</dt><dd>A full backup instead. It counts only when the backup task ended well and the backup is found on the storage. Rolling back restores it over the machine.</dd></div>
+        <div><dt>A Docker container</dt><dd>The old container is kept until the new one is healthy. Rolling back brings back the previous image and its configuration. Data in volumes is not rolled back.</dd></div>
+        <div><dt>Anything else</dt><dd>A machine that is not a Proxmox guest has no safety net, so Liminal does not patch it: the job stops before it changes anything. Its pending updates are still shown.</dd></div>
+      </dl>
     </section>
 
     <section class="section" id="how" aria-labelledby="how-h">
