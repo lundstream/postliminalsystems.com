@@ -116,6 +116,32 @@ a{color:inherit}
 .shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(4,8,28,.55)}
 .shot figcaption{margin-top:14px;color:var(--muted);max-width:62ch}
 
+/* The name, drawn: one band from night to morning, and the way back */
+.passage{margin:44px 0 0}
+.passage-band{display:grid;grid-template-columns:1fr 1.25fr 1fr;border-radius:16px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(90deg,var(--midnight) 0%,#1D2152 22%,#3B3478 40%,#7A5290 54%,#C9788A 68%,#F4B08A 82%,var(--dawn) 100%)}
+.passage-band > div{padding:28px 24px 30px;display:flex;flex-direction:column;gap:6px;min-height:150px;justify-content:center}
+.passage-band strong{font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.2}
+.passage-band span{font-size:.98rem}
+.p-from{color:var(--star)} .p-from span{color:var(--muted)}
+.p-mid{color:#fff;text-align:center;align-items:center}
+.p-mid strong{font-weight:800;font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.01em}
+.p-mid ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;font-size:.98rem}
+.p-mid li + li::before{content:"";display:inline-block;width:18px;height:2px;background:currentColor;opacity:.7;vertical-align:middle;margin:0 9px}
+.p-to{color:var(--ink);text-align:right} .p-to span{color:#4A3A4E}
+.passage-back{position:relative;margin:0 0 0 10%;width:46%;height:46px;border:2px solid var(--flare);border-top:0;border-radius:0 0 14px 14px}
+.passage-back::before{content:"";position:absolute;left:-7px;top:-2px;width:12px;height:12px;border-left:2px solid var(--flare);border-top:2px solid var(--flare);transform:rotate(45deg)}
+.passage-back span{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:var(--midnight);padding:0 12px;color:var(--flare);font-size:.95rem;white-space:nowrap}
+.passage-line{margin-top:44px;color:var(--star);font-family:var(--display);font-weight:700;font-size:1.4rem}
+@media (max-width:720px){
+  .passage-band{grid-template-columns:1fr;background:linear-gradient(180deg,var(--midnight) 0%,#1D2152 22%,#3B3478 40%,#7A5290 54%,#C9788A 68%,#F4B08A 82%,var(--dawn) 100%)}
+  .passage-band > div{min-height:110px}
+  .p-to{text-align:left}
+  .passage-back{margin:14px 0 0;width:auto;height:auto;border:0;border-left:2px solid var(--flare);border-radius:0;padding:2px 0 2px 14px}
+  .passage-back::before{display:none}
+  .passage-back span{position:static;transform:none;background:none;padding:0;white-space:normal}
+}
+
 /* What it does: a verb, then what it means */
 .does{margin:44px 0 0;border-top:2px solid var(--star)}
 .does > div{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
