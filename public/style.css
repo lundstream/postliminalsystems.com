@@ -140,27 +140,27 @@ a{color:inherit}
 .t-dot{inset:23px;width:14px;height:14px;border-radius:50%;background:var(--flare)}
 .passage-note{margin:10px 0 0;color:var(--muted);max-width:62ch}
 @media (prefers-reduced-motion:no-preference){
-  .passage-token{animation:tok-pos 18s linear infinite,tok-alt 18s ease-in-out infinite}
-  .t-warn{animation:tok-virus 18s linear infinite}
-  .t-logo{animation:tok-logo 18s linear infinite,tok-pulse 1.1s ease-in-out infinite alternate}
-  .t-check{animation:tok-check 18s linear infinite}
-  .t-broken{animation:tok-broken 18s linear infinite}
-  .t-undo{animation:tok-undo 18s linear infinite}
-  .t-dot{animation:tok-dot 18s linear infinite,tok-dotc 18s step-end infinite}
+  .passage-token{animation:tok-pos 24s linear infinite,tok-alt 24s ease-in-out infinite}
+  .t-warn{animation:tok-virus 24s linear infinite}
+  .t-logo{animation:tok-logo 24s linear infinite,tok-pulse 1.1s ease-in-out infinite alternate}
+  .t-check{animation:tok-check 24s linear infinite}
+  .t-broken{animation:tok-broken 24s linear infinite}
+  .t-undo{animation:tok-undo 24s linear infinite}
+  .t-dot{animation:tok-dot 24s linear infinite,tok-dotc 24s step-end infinite}
 }
 @media (prefers-reduced-motion:reduce){.passage-track{display:none}}
-/* A dot travels the line and opens into an icon at each stop. When the check fails it takes the dashed line back.
+/* A dot travels the line and opens into an icon at each stop. Three runs pass; on the fourth the check fails and it takes the dashed line back.
    Generated: one position track, one track for the detour, one opacity-and-scale track per icon, one colour track for the dot. */
 @keyframes tok-pulse{from{transform:scale(.92)}to{transform:scale(1.12)}}
-@keyframes tok-pos{0.00%{left:4%}0.05%{left:4%}5.00%{left:4%}11.00%{left:50%}21.00%{left:50%}27.00%{left:96%}32.60%{left:96%}32.65%{left:4%}33.38%{left:4%}38.33%{left:4%}44.33%{left:50%}54.33%{left:50%}60.33%{left:96%}65.93%{left:96%}65.98%{left:4%}66.72%{left:4%}71.67%{left:4%}77.67%{left:50%}89.27%{left:50%}94.67%{left:4%}100.00%{left:4%}}
-@keyframes tok-alt{0.00%{translate:0 0px}88.27%{translate:0 0px}89.27%{translate:0 22px}94.67%{translate:0 22px}95.47%{translate:0 0px}100.00%{translate:0 0px}}
-@keyframes tok-virus{0.00%{opacity:0;scale:0.25}0.10%{opacity:0;scale:0.25}0.80%{opacity:1;scale:1}4.00%{opacity:1;scale:1}4.70%{opacity:0;scale:0.25}33.43%{opacity:0;scale:0.25}34.13%{opacity:1;scale:1}37.33%{opacity:1;scale:1}38.03%{opacity:0;scale:0.25}66.77%{opacity:0;scale:0.25}67.47%{opacity:1;scale:1}70.67%{opacity:1;scale:1}71.37%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
-@keyframes tok-logo{0.00%{opacity:0;scale:0.25}10.90%{opacity:0;scale:0.25}11.60%{opacity:1;scale:1}20.00%{opacity:1;scale:1}20.70%{opacity:0;scale:0.25}44.23%{opacity:0;scale:0.25}44.93%{opacity:1;scale:1}53.33%{opacity:1;scale:1}54.03%{opacity:0;scale:0.25}77.57%{opacity:0;scale:0.25}78.27%{opacity:1;scale:1}83.27%{opacity:1;scale:1}83.97%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
-@keyframes tok-check{0.00%{opacity:0;scale:0.25}26.90%{opacity:0;scale:0.25}27.60%{opacity:1;scale:1}31.60%{opacity:1;scale:1}32.30%{opacity:0;scale:0.25}60.23%{opacity:0;scale:0.25}60.93%{opacity:1;scale:1}64.93%{opacity:1;scale:1}65.63%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
-@keyframes tok-broken{0.00%{opacity:0;scale:0.25}83.27%{opacity:0;scale:0.25}83.97%{opacity:1;scale:1}87.67%{opacity:1;scale:1}88.37%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
-@keyframes tok-undo{0.00%{opacity:0;scale:0.25}94.57%{opacity:0;scale:0.25}95.27%{opacity:1;scale:1}98.67%{opacity:1;scale:1}99.37%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
-@keyframes tok-dot{0.00%{opacity:0;scale:0.25}4.00%{opacity:0;scale:0.25}4.70%{opacity:1;scale:1}10.90%{opacity:1;scale:1}11.60%{opacity:0;scale:0.25}20.00%{opacity:0;scale:0.25}20.70%{opacity:1;scale:1}26.90%{opacity:1;scale:1}27.60%{opacity:0;scale:0.25}37.33%{opacity:0;scale:0.25}38.03%{opacity:1;scale:1}44.23%{opacity:1;scale:1}44.93%{opacity:0;scale:0.25}53.33%{opacity:0;scale:0.25}54.03%{opacity:1;scale:1}60.23%{opacity:1;scale:1}60.93%{opacity:0;scale:0.25}70.67%{opacity:0;scale:0.25}71.37%{opacity:1;scale:1}77.57%{opacity:1;scale:1}78.27%{opacity:0;scale:0.25}87.67%{opacity:0;scale:0.25}88.37%{opacity:1;scale:1}94.57%{opacity:1;scale:1}95.27%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
-@keyframes tok-dotc{0.00%{background:var(--flare)}15.00%{background:var(--flare)}15.10%{background:var(--star)}33.00%{background:var(--star)}33.33%{background:var(--flare)}48.33%{background:var(--flare)}48.43%{background:var(--star)}66.33%{background:var(--star)}66.77%{background:var(--flare)}100.00%{background:var(--flare)}}
+@keyframes tok-pos{0.00%{left:4%}0.04%{left:4%}3.75%{left:4%}8.25%{left:50%}15.75%{left:50%}20.25%{left:96%}24.45%{left:96%}24.49%{left:4%}25.04%{left:4%}28.75%{left:4%}33.25%{left:50%}40.75%{left:50%}45.25%{left:96%}49.45%{left:96%}49.49%{left:4%}50.04%{left:4%}53.75%{left:4%}58.25%{left:50%}65.75%{left:50%}70.25%{left:96%}74.45%{left:96%}74.49%{left:4%}75.04%{left:4%}78.75%{left:4%}83.25%{left:50%}91.95%{left:50%}96.00%{left:4%}100.00%{left:4%}}
+@keyframes tok-alt{0.00%{translate:0 0px}91.20%{translate:0 0px}91.95%{translate:0 22px}96.00%{translate:0 22px}96.60%{translate:0 0px}100.00%{translate:0 0px}}
+@keyframes tok-virus{0.00%{opacity:0;scale:0.25}0.08%{opacity:0;scale:0.25}0.60%{opacity:1;scale:1}3.00%{opacity:1;scale:1}3.52%{opacity:0;scale:0.25}25.08%{opacity:0;scale:0.25}25.60%{opacity:1;scale:1}28.00%{opacity:1;scale:1}28.52%{opacity:0;scale:0.25}50.08%{opacity:0;scale:0.25}50.60%{opacity:1;scale:1}53.00%{opacity:1;scale:1}53.52%{opacity:0;scale:0.25}75.07%{opacity:0;scale:0.25}75.60%{opacity:1;scale:1}78.00%{opacity:1;scale:1}78.53%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-logo{0.00%{opacity:0;scale:0.25}8.17%{opacity:0;scale:0.25}8.70%{opacity:1;scale:1}15.00%{opacity:1;scale:1}15.52%{opacity:0;scale:0.25}33.18%{opacity:0;scale:0.25}33.70%{opacity:1;scale:1}40.00%{opacity:1;scale:1}40.52%{opacity:0;scale:0.25}58.18%{opacity:0;scale:0.25}58.70%{opacity:1;scale:1}65.00%{opacity:1;scale:1}65.53%{opacity:0;scale:0.25}83.17%{opacity:0;scale:0.25}83.70%{opacity:1;scale:1}87.45%{opacity:1;scale:1}87.98%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-check{0.00%{opacity:0;scale:0.25}20.18%{opacity:0;scale:0.25}20.70%{opacity:1;scale:1}23.70%{opacity:1;scale:1}24.22%{opacity:0;scale:0.25}45.18%{opacity:0;scale:0.25}45.70%{opacity:1;scale:1}48.70%{opacity:1;scale:1}49.23%{opacity:0;scale:0.25}70.17%{opacity:0;scale:0.25}70.70%{opacity:1;scale:1}73.70%{opacity:1;scale:1}74.23%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-broken{0.00%{opacity:0;scale:0.25}87.45%{opacity:0;scale:0.25}87.97%{opacity:1;scale:1}90.75%{opacity:1;scale:1}91.28%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-undo{0.00%{opacity:0;scale:0.25}95.92%{opacity:0;scale:0.25}96.45%{opacity:1;scale:1}99.00%{opacity:1;scale:1}99.53%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-dot{0.00%{opacity:0;scale:0.25}3.00%{opacity:0;scale:0.25}3.52%{opacity:1;scale:1}8.17%{opacity:1;scale:1}8.70%{opacity:0;scale:0.25}15.00%{opacity:0;scale:0.25}15.52%{opacity:1;scale:1}20.17%{opacity:1;scale:1}20.70%{opacity:0;scale:0.25}28.00%{opacity:0;scale:0.25}28.52%{opacity:1;scale:1}33.17%{opacity:1;scale:1}33.70%{opacity:0;scale:0.25}40.00%{opacity:0;scale:0.25}40.52%{opacity:1;scale:1}45.17%{opacity:1;scale:1}45.70%{opacity:0;scale:0.25}53.00%{opacity:0;scale:0.25}53.52%{opacity:1;scale:1}58.17%{opacity:1;scale:1}58.70%{opacity:0;scale:0.25}65.00%{opacity:0;scale:0.25}65.53%{opacity:1;scale:1}70.17%{opacity:1;scale:1}70.70%{opacity:0;scale:0.25}78.00%{opacity:0;scale:0.25}78.53%{opacity:1;scale:1}83.17%{opacity:1;scale:1}83.70%{opacity:0;scale:0.25}90.75%{opacity:0;scale:0.25}91.28%{opacity:1;scale:1}95.92%{opacity:1;scale:1}96.45%{opacity:0;scale:0.25}100.00%{opacity:0;scale:0.25}}
+@keyframes tok-dotc{0.00%{background:var(--flare)}11.25%{background:var(--flare)}11.32%{background:var(--star)}24.75%{background:var(--star)}25.00%{background:var(--flare)}36.25%{background:var(--flare)}36.33%{background:var(--star)}49.75%{background:var(--star)}50.00%{background:var(--flare)}61.25%{background:var(--flare)}61.33%{background:var(--star)}74.75%{background:var(--star)}75.08%{background:var(--flare)}100.00%{background:var(--flare)}}
 .passage-line{margin-top:44px;color:var(--star);font-family:var(--display);font-weight:700;font-size:1.4rem}
 @media (max-width:720px){
   .passage-band{grid-template-columns:1fr;background:linear-gradient(180deg,var(--midnight) 0%,#1D2152 22%,#3B3478 40%,#7A5290 54%,#C9788A 68%,#F4B08A 82%,var(--dawn) 100%)}
