@@ -92,19 +92,22 @@
       <p class="lead">The overview answers one question before anything else: is everything on plan, or does something need you?</p>
 
       <figure class="shot">
-        <img src="images/overview.png" width="1360" height="1112" loading="lazy" alt="The overview of a lab with six machines: the verdict says five things need attention and lists them with a link each, and an activity strip shows two days of patches, rollbacks and findings.">
-        <figcaption>The overview of the lab in the middle of a day of deliberate failures. On a quiet day the top line reads: Everything is on plan.</figcaption>
+        <img src="images/overview.png" width="1360" height="947" loading="lazy" alt="The overview of a lab with three machines: the verdict says everything is on plan, an activity strip shows two weeks of patches, rollbacks and findings, and the inventory lists each machine with its state.">
+        <figcaption>The overview of the lab on a quiet night, 26 November 2026, after two days of deliberate failures. When something needs you, the top line says what, with a link to each thing.</figcaption>
       </figure>
 
       <dl class="does">
         <div><dt>Patches</dt><dd>Linux guests with apt or dnf, Windows guests, and Docker containers. A snapshot or a verified backup first, a health check after, a rollback when the check fails.</dd></div>
         <div><dt>Waits</dt><dd>Rings decide how long an update rests before it goes in, when it must be in, and in which maintenance window it may run.</dd></div>
         <div><dt>Asks</dt><dd>Every machine starts with a dry run that shows the plan and changes nothing. A ring can run by itself or wait for your approval.</dd></div>
-        <div><dt>Finds</dt><dd>Pending updates, waiting reboots, end-of-life systems, and vulnerabilities in your container images, scanned with the bundled Trivy.</dd></div>
+        <div><dt>Finds</dt><dd>Pending updates, waiting reboots, end-of-life systems, and vulnerabilities in your container images, scanned with the bundled Trivy. An optional watch follows new vulnerabilities from NVD and CISA.</dd></div>
         <div><dt>Schedules</dt><dd>Your own scripts, now, once, on a schedule or in the next maintenance window. Versioned, with secret parameters, inside the same safety net as patching.</dd></div>
         <div><dt>Installs</dt><dd>Software from a zip package or winget on Windows, by package name on Linux. An optional module, off until you switch it on.</dd></div>
         <div><dt>Reads</dt><dd>Yesterday's warnings and errors, reduced to patterns and explained by a model you choose: your own Ollama, or a hosted one. Also optional.</dd></div>
-        <div><dt>Tells you</dt><dd>Rollbacks, approvals and unreachable machines at once. Everything else in one short weekly mail.</dd></div>
+        <div><dt>Explains</dt><dd>A status page with one state for every machine and, when it is not healthy, the reason in plain words: being patched, rolled back, stopped, or failing a named check. A wall view shows the same on a spare screen.</dd></div>
+        <div><dt>Checks backups</dt><dd>Reads your Proxmox Backup Server with a token that can only list: the newest backup of each guest, its age, and whether it was verified. It never prunes or deletes.</dd></div>
+        <div><dt>Shows itself</dt><dd>Liminal scans its own image every day and shows its own version and findings next to yours. A patching tool should show its own patch state.</dd></div>
+        <div><dt>Tells you</dt><dd>Rollbacks, approvals and unreachable machines at once, by mail, ntfy or Discord. Everything else in one short weekly mail.</dd></div>
       </dl>
 
       <h3 class="road-h">What undo means, by kind of machine</h3>
@@ -160,8 +163,8 @@
       </ul>
     
       <figure class="shot shot-narrow">
-        <img src="images/identity.png" width="820" height="581" loading="lazy" alt="A connection test that stopped: the host key of a machine is different from the one trusted before, and the dialog asks to compare the fingerprint on the machine before replacing the trusted identity.">
-        <figcaption>From the lab, 25 November 2026: a machine's host key had changed, and Liminal stopped until a person had compared the fingerprint.</figcaption>
+        <img src="images/identity.png" width="820" height="581" loading="lazy" alt="The first connection to a machine: the dialog shows its SSH host key and asks to compare it on the machine before trusting it.">
+        <figcaption>From the lab, 26 November 2026: the first connection to a machine stops until you have compared its host key. It stops the same way if the key ever changes.</figcaption>
       </figure>
     </section>
 
@@ -183,7 +186,7 @@
       <h3 class="road-h">Where it is going</h3>
       <dl class="does road">
         <div><dt>Next</dt><dd>Patching the Proxmox nodes themselves. Today their updates are shown, not applied. And more of the Windows paths run on real machines.</dd></div>
-        <div><dt>Later</dt><dd>A view of new vulnerabilities and which of them are unpatched on your machines. A status page for your services. Backup status from Proxmox Backup Server. Notifications to Discord and ntfy. A watch on certificates that are about to expire. Single sign-on.</dd></div>
+        <div><dt>Later</dt><dd>Which of the new vulnerabilities are unpatched on your own machines. A watch on certificates that are about to expire. Status of outside services that need an account to read, such as Microsoft 365. Single sign-on.</dd></div>
         <div><dt>Thinking about</dt><dd>A small ticket system, more hypervisors, Kubernetes. Ideas, not promises.</dd></div>
       </dl>
       <p class="fine road-note">No dates. What gets built moves up to the list of what it does.</p>
