@@ -99,6 +99,7 @@
       <dl class="does">
         <div><dt>Patches</dt><dd>Linux guests with apt or dnf (tried on Debian, Ubuntu and AlmaLinux), Windows guests, and Docker containers. A snapshot or a verified backup first, a health check after, a rollback when the check fails.</dd></div>
         <div><dt>Waits</dt><dd>Rings decide how long an update rests before it goes in, when it must be in, and in which maintenance window it may run.</dd></div>
+        <div><dt>Plans ahead</dt><dd>The next 14 days of windows: which machine gets which updates and why, computed by the same code that runs them. In the morning the overview says what happened since yesterday evening.</dd></div>
         <div><dt>Asks</dt><dd>Every machine starts with a dry run that shows the plan and changes nothing. A ring can run by itself or wait for your approval.</dd></div>
         <div><dt>Finds</dt><dd>Pending updates, waiting reboots, end-of-life systems, and vulnerabilities in your container images, scanned with the bundled Trivy. An optional watch follows new vulnerabilities from NVD and CISA and says which CVEs each pending update fixes, marking the ones known to be exploited. A ring can let those skip its waiting days.</dd></div>
         <div><dt>Schedules</dt><dd>Your own scripts, now, once, on a schedule or in the next maintenance window. Versioned, with secret parameters, inside the same safety net as patching.</dd></div>
@@ -108,8 +109,9 @@
         <div><dt>Checks backups</dt><dd>Reads your Proxmox Backup Server with a token that can only list: the newest backup of each guest, its age, and whether it was verified. It never prunes or deletes.</dd></div>
         <div><dt>Knows what is installed</dt><dd>Packages and programs on every machine, read from dpkg, rpm and the Windows registry. Search across machines, and see what changed that Liminal did not do.</dd></div>
         <div><dt>Watches certificates</dt><dd>The days left on the certificates of your Proxmox nodes, the backup server, Liminal itself and any address you add. A warning before they run out.</dd></div>
+        <div><dt>Updates itself</dt><dd>Running as a Proxmox guest, Liminal updates to a version tag you create, behind a snapshot of its own VM. When the new version fails its check, Proxmox rolls it back.</dd></div>
         <div><dt>Shows itself</dt><dd>Liminal scans its own image every day and shows its own version and findings next to yours. A patching tool should show its own patch state.</dd></div>
-        <div><dt>Tells you</dt><dd>Rollbacks, approvals and unreachable machines at once, by mail, ntfy or Discord. Everything else in one short weekly mail.</dd></div>
+        <div><dt>Tells you</dt><dd>Rollbacks, approvals and unreachable machines at once, by mail, ntfy or Discord. Everything else in one short weekly mail and, if you want it, a morning message when something happened overnight.</dd></div>
       </dl>
 
       <h3 class="road-h">What undo means, by kind of machine</h3>
@@ -160,6 +162,7 @@
         <li><strong>You confirm every identity.</strong> TLS certificates and SSH host keys are shown for you to compare, then pinned.</li>
         <li><strong>Secrets are sealed.</strong> Credentials are encrypted in the database, with a key that stays on the VM.</li>
         <li><strong>Secrets stay out of logs.</strong> Job logs, mail and exports are redacted before they are written.</li>
+        <li><strong>A second factor.</strong> Codes from an authenticator app at sign-in, asked again before you change a connection, a secret, or code that runs on your machines. Sessions and sign-in attempts are listed.</li>
         <li><strong>Everything is audited.</strong> Every action and every approval is recorded with who did it.</li>
         <li><strong>Modules ask first.</strong> Each optional module lists what it may do, and is off until you switch it on.</li>
       </ul>
@@ -188,7 +191,7 @@
       <h3 class="road-h">Where it is going</h3>
       <dl class="does road">
         <div><dt>Next</dt><dd>Patching the Proxmox nodes themselves. Today their updates are shown, not applied. And Windows Server 2019 and 2022 run on real machines; today it is tried on Server 2025.</dd></div>
-        <div><dt>Later</dt><dd>Liminal updating itself with the same safety net it gives your machines. Status of outside services that need an account to read, such as Microsoft 365. Single sign-on.</dd></div>
+        <div><dt>Later</dt><dd>Status of outside services that need an account to read, such as Microsoft 365. Single sign-on.</dd></div>
         <div><dt>Thinking about</dt><dd>A small ticket system, more hypervisors, Kubernetes. Ideas, not promises.</dd></div>
       </dl>
       <p class="fine road-note">No dates. What gets built moves up to the list of what it does.</p>
