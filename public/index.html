@@ -44,7 +44,7 @@
           <a class="btn" href="#install">Install it</a>
           <a class="btn btn-line" href="https://github.com/lundstream/Liminal-homelab">See the code on GitHub</a>
         </div>
-        <p class="fine">Free, open source and self-hosted, for Proxmox, Linux, Windows and Docker. An early version.</p>
+        <p class="fine">Free, open source and self-hosted, for Proxmox, Linux, Windows and Docker. An early version. No lab at hand? <a href="#demo">Try the demo</a>: one command, a pretend home, nothing real is touched.</p>
       </div>
     </div>
   </header>
@@ -97,15 +97,17 @@
       </figure>
 
       <dl class="does">
-        <div><dt>Patches</dt><dd>Linux guests with apt or dnf, Windows guests, and Docker containers. A snapshot or a verified backup first, a health check after, a rollback when the check fails.</dd></div>
+        <div><dt>Patches</dt><dd>Linux guests with apt or dnf (tried on Debian, Ubuntu and AlmaLinux), Windows guests, and Docker containers. A snapshot or a verified backup first, a health check after, a rollback when the check fails.</dd></div>
         <div><dt>Waits</dt><dd>Rings decide how long an update rests before it goes in, when it must be in, and in which maintenance window it may run.</dd></div>
         <div><dt>Asks</dt><dd>Every machine starts with a dry run that shows the plan and changes nothing. A ring can run by itself or wait for your approval.</dd></div>
-        <div><dt>Finds</dt><dd>Pending updates, waiting reboots, end-of-life systems, and vulnerabilities in your container images, scanned with the bundled Trivy. An optional watch follows new vulnerabilities from NVD and CISA.</dd></div>
+        <div><dt>Finds</dt><dd>Pending updates, waiting reboots, end-of-life systems, and vulnerabilities in your container images, scanned with the bundled Trivy. An optional watch follows new vulnerabilities from NVD and CISA and says which CVEs each pending update fixes, marking the ones known to be exploited. A ring can let those skip its waiting days.</dd></div>
         <div><dt>Schedules</dt><dd>Your own scripts, now, once, on a schedule or in the next maintenance window. Versioned, with secret parameters, inside the same safety net as patching.</dd></div>
         <div><dt>Installs</dt><dd>Software from a zip package or winget on Windows, by package name on Linux. An optional module, off until you switch it on.</dd></div>
         <div><dt>Reads</dt><dd>Yesterday's warnings and errors, reduced to patterns and explained by a model you choose: your own Ollama, or a hosted one. Also optional.</dd></div>
         <div><dt>Explains</dt><dd>A status page with one state for every machine and, when it is not healthy, the reason in plain words: being patched, rolled back, stopped, or failing a named check. A wall view shows the same on a spare screen.</dd></div>
         <div><dt>Checks backups</dt><dd>Reads your Proxmox Backup Server with a token that can only list: the newest backup of each guest, its age, and whether it was verified. It never prunes or deletes.</dd></div>
+        <div><dt>Knows what is installed</dt><dd>Packages and programs on every machine, read from dpkg, rpm and the Windows registry. Search across machines, and see what changed that Liminal did not do.</dd></div>
+        <div><dt>Watches certificates</dt><dd>The days left on the certificates of your Proxmox nodes, the backup server, Liminal itself and any address you add. A warning before they run out.</dd></div>
         <div><dt>Shows itself</dt><dd>Liminal scans its own image every day and shows its own version and findings next to yours. A patching tool should show its own patch state.</dd></div>
         <div><dt>Tells you</dt><dd>Rollbacks, approvals and unreachable machines at once, by mail, ntfy or Discord. Everything else in one short weekly mail.</dd></div>
       </dl>
@@ -185,14 +187,23 @@
 
       <h3 class="road-h">Where it is going</h3>
       <dl class="does road">
-        <div><dt>Next</dt><dd>Patching the Proxmox nodes themselves. Today their updates are shown, not applied. And more of the Windows paths run on real machines.</dd></div>
-        <div><dt>Later</dt><dd>Which of the new vulnerabilities are unpatched on your own machines. A watch on certificates that are about to expire. Status of outside services that need an account to read, such as Microsoft 365. Single sign-on.</dd></div>
+        <div><dt>Next</dt><dd>Patching the Proxmox nodes themselves. Today their updates are shown, not applied. And Windows Server 2019 and 2022 run on real machines; today it is tried on Server 2025.</dd></div>
+        <div><dt>Later</dt><dd>Liminal updating itself with the same safety net it gives your machines. Status of outside services that need an account to read, such as Microsoft 365. Single sign-on.</dd></div>
         <div><dt>Thinking about</dt><dd>A small ticket system, more hypervisors, Kubernetes. Ideas, not promises.</dd></div>
       </dl>
       <p class="fine road-note">No dates. What gets built moves up to the list of what it does.</p>
     </section>
     <section class="section" id="install" aria-labelledby="install-h">
       <h2 id="install-h">Install it on a fresh Debian 12 or 13 VM.</h2>
+      <h3 class="road-h" id="demo">Look first: the demo</h3>
+      <div class="install">
+        <pre><code>git clone https://github.com/lundstream/Liminal-homelab
+cd Liminal-homelab
+docker compose -f docker-compose.demo.yml up --build</code></pre>
+        <p>Then open http://localhost:8080 and sign in as demo with the password demo. It is the real app in a pretend home: press Patch now and watch a machine fail its health check and roll back. It connects to nothing outside itself.</p>
+      </div>
+
+      <h3 class="road-h">The real thing</h3>
       <div class="install">
         <pre><code>apt-get update &amp;&amp; apt-get install -y git
 git clone https://github.com/lundstream/Liminal-homelab /opt/liminal-homelab
