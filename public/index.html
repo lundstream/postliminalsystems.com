@@ -98,18 +98,18 @@
 
       <dl class="does">
         <div><dt>Patches</dt><dd>Linux guests with apt or dnf (tried on Debian, Ubuntu and AlmaLinux), Windows guests, and Docker containers. A snapshot or a verified backup first, a health check after, a rollback when the check fails.</dd></div>
-        <div><dt>Waits</dt><dd>Rings decide how long an update rests before it goes in, when it must be in, and in which maintenance window it may run.</dd></div>
+        <div><dt>Waits</dt><dd>Rings decide how long an update rests before it goes in, when it must be in, and in which maintenance window it may run. No job begins to change a machine outside its window. One that has begun is allowed to finish, with its check and its rollback.</dd></div>
         <div><dt>Plans ahead</dt><dd>The next 14 days of windows: which machine gets which updates and why, computed by the same code that runs them. In the morning the overview says what happened since yesterday evening.</dd></div>
         <div><dt>Asks</dt><dd>Every machine starts with a dry run that shows the plan and changes nothing. A ring can run by itself or wait for your approval.</dd></div>
         <div><dt>Finds</dt><dd>Pending updates, waiting reboots, end-of-life systems, and vulnerabilities in your container images, scanned with the bundled Trivy. An optional watch follows new vulnerabilities from NVD and CISA and says which CVEs each pending update fixes, marking the ones known to be exploited. A ring can let those skip its waiting days.</dd></div>
-        <div><dt>Schedules</dt><dd>Your own scripts, now, once, on a schedule or in the next maintenance window. Versioned, with secret parameters, inside the same safety net as patching.</dd></div>
+        <div><dt>Schedules</dt><dd>Your own scripts, now, once, on a schedule or in the next maintenance window. Versioned, with secret parameters, inside the same safety net as patching, unless you approve one to run without it on a machine that cannot have one.</dd></div>
         <div><dt>Installs</dt><dd>Software from a zip package or winget on Windows, by package name on Linux. An optional module, off until you switch it on.</dd></div>
         <div><dt>Reads</dt><dd>Yesterday's warnings and errors, reduced to patterns and explained by a model you choose: your own Ollama, or a hosted one. Also optional.</dd></div>
         <div><dt>Explains</dt><dd>A status page that says first how each machine is now, in one short sentence, then what its last job did. A machine whose rollback passed its check is healthy, with the rollback beside it. A wall view shows the same on a spare screen.</dd></div>
         <div><dt>Checks backups</dt><dd>Reads your Proxmox Backup Server with a token that can only list: the newest backup of each guest, its age, and whether it was verified. It never prunes or deletes.</dd></div>
         <div><dt>Knows what is installed</dt><dd>Packages and programs on every machine, read from dpkg, rpm and the Windows registry. Search across machines, and see what changed that Liminal did not do.</dd></div>
         <div><dt>Watches certificates</dt><dd>The days left on the certificates of your Proxmox nodes, the backup server, Liminal itself and any address you add. A warning before they run out.</dd></div>
-        <div><dt>Updates itself</dt><dd>Running as a Proxmox guest, Liminal updates to a version tag you create, behind a snapshot of its own VM. When the new version fails its check, Proxmox rolls it back.</dd></div>
+        <div><dt>Updates itself</dt><dd>Experimental. Running as a Proxmox guest, Liminal updates to a version tag you create, behind a snapshot of its own VM. When the new version fails the updater's check, Proxmox rolls it back. Two rarer cases still need you to roll back by hand.</dd></div>
         <div><dt>Shows itself</dt><dd>Liminal scans its own image every day and shows its own version and findings next to yours. A patching tool should show its own patch state.</dd></div>
         <div><dt>Tells you</dt><dd>Rollbacks, approvals and unreachable machines at once, by mail, ntfy or Discord. Everything else in one short weekly mail and, if you want it, a morning message when something happened overnight.</dd></div>
       </dl>
@@ -119,13 +119,14 @@
         <div><dt>A guest on Proxmox</dt><dd>A VM or an LXC container, Linux or Windows. A Proxmox snapshot is taken before the change and checked to exist. Rolling back returns the whole machine to that moment.</dd></div>
         <div><dt>Storage without snapshots</dt><dd>A full backup instead. It counts only when the backup task ended well and the backup is found on the storage. Rolling back restores it over the machine.</dd></div>
         <div><dt>A Docker container</dt><dd>The old container is kept until the new one is healthy. Rolling back brings back the previous image and its configuration. Data in volumes is not rolled back.</dd></div>
+        <div><dt>A domain controller</dt><dd>One that has other domain controllers beside it is not rolled back automatically, because an old copy among newer ones does harm. Liminal stops and leaves it for you.</dd></div>
         <div><dt>Anything else</dt><dd>A machine that is not a Proxmox guest has no safety net, so Liminal does not patch it: the job stops before it changes anything. Its pending updates are still shown.</dd></div>
       </dl>
     </section>
 
     <section class="section" id="how" aria-labelledby="how-h">
       <h2 id="how-h">It connects out. Nothing connects back.</h2>
-      <p class="lead">Liminal runs in one small VM and reaches your machines over SSH and the Proxmox API. Nothing is installed on Linux machines or Docker hosts. Windows gets one small helper, because Windows does not allow installing updates from a remote session.</p>
+      <p class="lead">Liminal runs in one small VM and reaches your machines over SSH and the Proxmox API. Nothing is installed on Linux machines or Docker hosts. Windows gets one small helper, because Windows does not allow installing updates from a remote session. The helper is installed without a snapshot: it writes only its own folder and one scheduled task.</p>
 
       <div class="wire" role="img" aria-label="The Liminal VM connects out to the Proxmox node, to Linux and Windows guests, and to Docker hosts.">
         <div class="wire-from"><strong>Liminal VM</strong><span>Debian with Docker: web UI, scheduler, PostgreSQL. 2 vCPU, 2 GB RAM.</span></div>
@@ -186,7 +187,7 @@
 
     <section class="section" id="status" aria-labelledby="status-h">
       <h2 id="status-h">New, and honest about it.</h2>
-      <p class="lead">Liminal Homelab was built in November 2026. The repository keeps a verification log that says, check by check, what has run on real machines and what has only run against test doubles. Read it before you trust it with machines you care about.</p>
+      <p class="lead">Liminal Homelab was built in November 2026. The repository keeps a verification log that says, check by check, what has run on real machines and what has only run against test doubles, and a list of known limitations. Two outside reviews of the code found 23 faults in its last days before release. Nineteen are fixed and four are on that list. Read both before you trust it with machines you care about.</p>
 
       <h3 class="road-h">Where it is going</h3>
       <dl class="does road">
