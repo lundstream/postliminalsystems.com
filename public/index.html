@@ -59,7 +59,7 @@
         <li><time>02:01</time><div><h3>Updates go in</h3><p>Seven packages, one of them a new nginx.</p></div></li>
         <li class="bad"><time>02:02</time><div><h3>The health check fails</h3><p>The server is back, but nothing answers on port 443. Liminal waits a minute and checks again, three times in all.</p></div></li>
         <li class="good"><time>02:05</time><div><h3>Rolled back</h3><p>The machine goes back to the snapshot from 02:00, and the check runs again. Healthy.</p></div></li>
-        <li><time>02:06</time><div><h3>That version is held</h3><p>The nginx that broke things is not tried again by itself. A newer one will be offered when it exists.</p></div></li>
+        <li><time>02:06</time><div><h3>Those versions are held</h3><p>Every version in that run is held, nginx among them, and none is tried again by itself. Liminal does not claim to know which one broke things. Newer ones are offered when they exist.</p></div></li>
         <li class="you"><time>07:30</time><div><h3>You read one mail</h3><p>What went wrong, what Liminal did, and that it checked again. The site was down for a few minutes while you slept.</p></div></li>
       </ol>
 
@@ -105,7 +105,7 @@
         <div><dt>Schedules</dt><dd>Your own scripts, now, once, on a schedule or in the next maintenance window. Versioned, with secret parameters, inside the same safety net as patching.</dd></div>
         <div><dt>Installs</dt><dd>Software from a zip package or winget on Windows, by package name on Linux. An optional module, off until you switch it on.</dd></div>
         <div><dt>Reads</dt><dd>Yesterday's warnings and errors, reduced to patterns and explained by a model you choose: your own Ollama, or a hosted one. Also optional.</dd></div>
-        <div><dt>Explains</dt><dd>A status page with one state for every machine and, when it is not healthy, the reason in plain words: being patched, rolled back, stopped, or failing a named check. A wall view shows the same on a spare screen.</dd></div>
+        <div><dt>Explains</dt><dd>A status page that says first how each machine is now, in one short sentence, then what its last job did. A machine whose rollback passed its check is healthy, with the rollback beside it. A wall view shows the same on a spare screen.</dd></div>
         <div><dt>Checks backups</dt><dd>Reads your Proxmox Backup Server with a token that can only list: the newest backup of each guest, its age, and whether it was verified. It never prunes or deletes.</dd></div>
         <div><dt>Knows what is installed</dt><dd>Packages and programs on every machine, read from dpkg, rpm and the Windows registry. Search across machines, and see what changed that Liminal did not do.</dd></div>
         <div><dt>Watches certificates</dt><dd>The days left on the certificates of your Proxmox nodes, the backup server, Liminal itself and any address you add. A warning before they run out.</dd></div>
