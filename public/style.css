@@ -283,11 +283,18 @@ a{color:inherit}
 .case-head{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:28px}.case-head p{color:var(--moon);margin:0 0 12px}
 #casefile h2{margin-bottom:.2em}
 .case-detail{margin:30px 0 0;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+/* The two rows are set the way the app sets them: a label over the row, the tick first,
+   the step, its state in small type, and the time at the end. Row 7 is outlined as in the app. */
+.case-rows{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.case-rows li{padding:10px 14px;border:2px solid transparent;border-radius:8px}
+.case-rows .case-checked{border-color:var(--aurora)}
+.case-label{display:block;font:600 .7rem/1.4 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px 28px}
+.case-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.case-tick{color:var(--aurora);width:16px;flex:none}
+.case-row strong{color:var(--star);font:600 clamp(1rem,1.9vw,1.2rem)/1.4 var(--body)}
+.case-state{color:var(--muted);font-size:.86rem}
+.case-row time{margin-left:auto;color:var(--moon);font:400 .9rem/1.5 var(--mono);white-space:nowrap}
 #casefile .case-detail figcaption{margin:0;padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--muted);font:400 .84rem/1.5 var(--mono)}
-.case-step{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding-top:16px}
-.case-step strong{color:var(--star);font:600 clamp(1.06rem,2.1vw,1.4rem)/1.4 var(--body)}
-.case-result{display:inline-flex;align-items:baseline;gap:14px;font:400 .94rem/1.5 var(--mono);white-space:nowrap}
-.case-result b{font-weight:400;color:var(--aurora)}.case-result time{color:var(--moon)}
 .case-file{margin-top:16px}.case-file figure{margin:12px 0}
 .job-image{position:relative}.job-image img{width:100%;display:block;height:auto}
 /* The outline is drawn by the page, placed in percent of rollback.png (1360 by 1030). Move it if the image is replaced. */
