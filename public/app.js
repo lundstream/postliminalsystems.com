@@ -18,7 +18,7 @@
     ['undo', '02:05', 'Restoring the snapshot', 'Liminal returns the web server to its 02:00 snapshot.'],
     ['healthy', '02:05', 'Health check passed', 'The web server answers on port 443 again.'],
     ['hold', '02:06', 'Versions held', 'The versions from this run are held for review.'],
-    ['morning', '07:30', 'Morning report ready', 'The report records the outage, the rollback and the successful check.']
+    ['morning', '07:30', 'Morning report ready', 'The web server is healthy again after rollback.']
   ];
   var index = 0, timer = null, deadline = 0, remaining = 0, playing = false;
 
