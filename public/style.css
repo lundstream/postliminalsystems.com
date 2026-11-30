@@ -364,3 +364,5 @@ a{color:inherit}
 .does-h + .does{margin-top:12px}
 /* The demo link under the buttons is for the phone, where the second button is hidden */
 @media (min-width:721px){.fine-demo{display:none}}
+/* Between the phone and the desktop: Install it stays in the navigation */
+@media (min-width:721px) and (max-width:860px){.nav-links .btn{display:inline-flex}}
