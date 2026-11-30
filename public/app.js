@@ -63,6 +63,40 @@
   function changeMode() { clearTimeout(timer); timer = null; remaining = 0; playing = false; refresh(); }
   if (reduced.addEventListener) reduced.addEventListener('change', changeMode);
   else if (reduced.addListener) reduced.addListener(changeMode);
+  /* On a phone the button sits under the status line. Reserve room for the longest status
+     at this width and text size, so the button stays where it is through the whole night. */
+  var line = scene.querySelector('.event');
+  var narrow = window.matchMedia('(max-width: 720px)');
+  function reserve() {
+    line.style.minHeight = '';
+    if (!narrow.matches) return;
+    var live = line.getAttribute('aria-live');
+    line.setAttribute('aria-live', 'off');
+    var keep = index, tallest = 0;
+    for (index = 0; index < events.length; index++) {
+      title.textContent = events[index][2];
+      info.textContent = events[index][3];
+      tallest = Math.max(tallest, Math.ceil(line.getBoundingClientRect().height));
+    }
+    index = keep;
+    refresh();
+    line.style.minHeight = tallest + 'px';
+    line.setAttribute('aria-live', live || 'polite');
+  }
+  var waiting = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(waiting);
+    waiting = setTimeout(reserve, 150);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+
+  /* The phone's menu closes when one of its links is used. */
+  var menu = document.querySelector('.nav-menu');
+  if (menu) menu.addEventListener('click', function (e) {
+    if (e.target && e.target.tagName === 'A') menu.removeAttribute('open');
+  });
+
   button.hidden = false;
   refresh();
+  reserve();
 })();

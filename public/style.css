@@ -314,6 +314,45 @@ a{color:inherit}
 .letter h3{font:700 1.45rem/1.2 var(--display);margin:.7em 0}
 .letter .eyeline{padding-bottom:15px;border-bottom:1px solid #d7b9a0;margin:0}
 .letter p{margin:.75em 0}.letter p:last-child{margin-bottom:0}
-/* On a phone the status line sits right under the button, and the galaxy below it, so that what changes can be read without scrolling. */
-@media(max-width:720px){.night-scene{display:flex;flex-direction:column}.scene-grid{display:contents}.night-scene .event{order:1}.sky-map{order:2;margin-top:18px}.night-notes{order:3}.night-scene > .fine{order:4}.case-head,.morning-grid{grid-template-columns:1fr}.scene-grid{gap:6px}.scene-title{font-size:clamp(2rem,8.5vw,3.6rem)}.scene-title span{display:inline}.night-scene{padding-top:32px}.scene-copy{max-width:48ch;margin-block:12px 16px}.sky-map svg{height:clamp(190px,58vw,270px)}.sky-map figcaption{margin:6px 0 0}.target{transform:scale(1.5)}.snapshot{transform:scale(1.35)}.event{margin-top:16px}.case-head{gap:12px}.morning{min-height:92svh}.morning-grid{grid-template-columns:minmax(0,1fr)}.morning h2{font-size:min(11.2vw,3rem);overflow-wrap:break-word}.case-detail{padding:12px}}
+@media(max-width:720px){.night-scene{display:flex;flex-direction:column}.scene-grid{display:contents}.case-head,.morning-grid{grid-template-columns:1fr}.scene-grid{gap:6px}.scene-title{font-size:clamp(2rem,8.5vw,3.6rem)}.scene-title span{display:inline}.night-scene{padding-top:32px}.scene-copy{max-width:48ch;margin-block:12px 16px}.sky-map svg{height:clamp(190px,58vw,270px)}.sky-map figcaption{margin:6px 0 0}.target{transform:scale(1.5)}.snapshot{transform:scale(1.35)}.event{margin-top:16px}.case-head{gap:12px}.morning{min-height:92svh}.morning-grid{grid-template-columns:minmax(0,1fr)}.morning h2{font-size:min(11.2vw,3rem);overflow-wrap:break-word}.case-detail{padding:12px}}
+.nav-menu{display:none}
+/* The phone's hero. A top row with the name and Install it, the rest of the navigation behind Menu.
+   Then the headline, one short sentence, and one player that holds the galaxy, its key, the status
+   line and the button. The player is drawn by giving its four parts one shared panel, so the page's
+   markup stays the same as on a wide screen. The status line's height is reserved by app.js for the
+   longest status at this width, so the button never moves during the night. */
+@media(max-width:720px){
+.nav{flex-wrap:nowrap;row-gap:0;gap:12px;padding-block:0;min-height:56px;border-bottom:1px solid var(--line);position:relative}
+.nav-links{order:0;width:auto;gap:18px;justify-content:flex-end;font-size:1rem}
+.nav-links > a:not(.btn){display:none}
+.nav-links .btn{display:inline-flex;background:none;border:0;color:var(--star);padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.nav-menu{display:block}
+.nav-menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--moon)}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu[open] summary{color:var(--star)}
+.nav-menu > div{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:6px var(--pad) 10px;display:grid}
+.nav-menu > div a{display:flex;align-items:center;min-height:44px;color:var(--star);text-decoration:none}
+.brand{font-size:1.06rem;min-width:0}
+.brand svg{width:34px}
+.night-scene{padding-top:22px}
+.scene-text{display:contents}
+.scene-title{order:1;font-size:clamp(1.7rem,8.6vw,3rem);line-height:.97;margin:0}
+.scene-title span{display:inline}.scene-title span:first-child{display:block}
+.scene-copy{order:2;font-size:1rem;margin-block:12px 18px}
+.copy-long{display:none}
+.night-scene .eyeline,.night-scene .sky-map,.night-scene .event,.night-scene .actions{background-color:var(--panel);border-inline:1px solid var(--line);padding-inline:16px;margin:0}
+.night-scene .eyeline{order:3;border-top:1px solid var(--line);border-radius:14px 14px 0 0;padding-top:14px;font-size:.8rem}
+.night-scene .sky-map{order:4;padding-bottom:12px;align-self:stretch}
+.sky-map svg{height:clamp(150px,44vw,190px)}
+.sky-map figcaption{margin:4px 0 0;font-size:.78rem}
+.night-scene .event{order:5;border:0;border-inline:1px solid var(--line);grid-template-columns:3.2em 1fr;gap:8px;padding-block:12px 10px;background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-position:16px 0;background-size:calc(100% - 32px) 1px;align-content:start}
+.event time{font-size:.9rem;font-weight:400}.event span{font-size:.9rem;line-height:1.35}
+.night-scene .actions{order:6;border-bottom:1px solid var(--line);border-radius:0 0 14px 14px;padding-bottom:16px}
+.actions .btn{width:100%;justify-content:center;min-height:46px}
+.actions .btn-line{display:none}
+.scene-text .fine{order:7;text-align:center;margin:14px 0 2px}
+.night-notes{order:8;margin-top:4px}
+.night-scene > .fine{order:9}
+}
+@media(max-width:380px){.brand svg{display:none}.brand{font-size:.95rem}.nav-links{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero *,.signal{animation:none!important;transition:none!important}}
