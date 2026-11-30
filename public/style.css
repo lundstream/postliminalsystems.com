@@ -307,10 +307,13 @@ a{color:inherit}
 .morning .eyeline{color:#604c50}.morning-clock{font:400 1.4rem var(--mono);display:block;margin:0 0 24px}
 .morning h2{font:800 clamp(2.8rem,5vw,4.8rem)/.99 var(--display);letter-spacing:-.055em;margin:0 0 30px}
 .morning h2 span{display:block}
+/* The grid's children may shrink below their longest word, so a large system font cannot push the page sideways. */
+.morning-grid > *{min-width:0}
+.morning .cta-row{margin-top:32px}
 .letter{color:var(--ink);background:#fff3df;border:1px solid #dfbc96;border-radius:12px;box-shadow:0 12px 32px #8d5d3620;padding:clamp(18px,3vw,34px)}
 .letter h3{font:700 1.45rem/1.2 var(--display);margin:.7em 0}
 .letter .eyeline{padding-bottom:15px;border-bottom:1px solid #d7b9a0;margin:0}
 .letter p{margin:.75em 0}.letter p:last-child{margin-bottom:0}
 /* On a phone the status line sits right under the button, and the galaxy below it, so that what changes can be read without scrolling. */
-@media(max-width:720px){.night-scene{display:flex;flex-direction:column}.scene-grid{display:contents}.night-scene .event{order:1}.sky-map{order:2;margin-top:18px}.night-notes{order:3}.night-scene > .fine{order:4}.case-head,.morning-grid{grid-template-columns:1fr}.scene-grid{gap:6px}.scene-title{font-size:clamp(2rem,8.5vw,3.6rem)}.scene-title span{display:inline}.night-scene{padding-top:32px}.scene-copy{max-width:48ch;margin-block:12px 16px}.sky-map svg{height:clamp(190px,58vw,270px)}.sky-map figcaption{margin:6px 0 0}.target{transform:scale(1.5)}.snapshot{transform:scale(1.35)}.event{margin-top:16px}.case-head{gap:12px}.morning{min-height:92svh}.morning h2{max-width:12ch}.case-detail{padding:12px}}
+@media(max-width:720px){.night-scene{display:flex;flex-direction:column}.scene-grid{display:contents}.night-scene .event{order:1}.sky-map{order:2;margin-top:18px}.night-notes{order:3}.night-scene > .fine{order:4}.case-head,.morning-grid{grid-template-columns:1fr}.scene-grid{gap:6px}.scene-title{font-size:clamp(2rem,8.5vw,3.6rem)}.scene-title span{display:inline}.night-scene{padding-top:32px}.scene-copy{max-width:48ch;margin-block:12px 16px}.sky-map svg{height:clamp(190px,58vw,270px)}.sky-map figcaption{margin:6px 0 0}.target{transform:scale(1.5)}.snapshot{transform:scale(1.35)}.event{margin-top:16px}.case-head{gap:12px}.morning{min-height:92svh}.morning-grid{grid-template-columns:minmax(0,1fr)}.morning h2{font-size:min(11.2vw,3rem);overflow-wrap:break-word}.case-detail{padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero *,.signal{animation:none!important;transition:none!important}}
