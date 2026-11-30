@@ -236,3 +236,74 @@ a{color:inherit}
 .footer .btn-line{background:transparent;color:var(--ink)}
 .footer :focus-visible{outline-color:var(--ink)}
 .footer .fine{margin-top:28px;color:#5A4B5E}
+
+/* The night you can play, the case from the lab, and the morning. The galaxy stands still:
+   the centre is Liminal, the ring marks the web server's snapshot, and only the line, the
+   pulse and the colour of that one machine change. */
+.btn[hidden]{display:none}
+.hero{min-height:0;background:radial-gradient(ellipse at 76% 48%,#27345c 0%,transparent 47%),var(--midnight)}
+.night-scene{max-width:var(--max);margin:auto;width:100%;padding:clamp(52px,8vw,100px) var(--pad) clamp(44px,6vw,72px)}
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(16px,4vw,56px)}
+.eyeline{font:400 .9rem/1.4 var(--mono);margin:0 0 20px;color:var(--muted)}
+.scene-title{font:800 clamp(3.6rem,7.3vw,6.6rem)/.89 var(--display);letter-spacing:-.065em;margin:0 0 24px}
+.scene-title span{display:block}.scene-title .undo{color:var(--aurora)}
+[data-phase="fail"] .scene-title .oops{color:var(--flare);text-decoration:none}
+.scene-copy{max-width:37ch;color:var(--moon);font-size:1.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.actions .btn{cursor:pointer}.night-scene .fine{margin:16px 0;color:var(--muted)}
+.night-scene a:not(.btn){text-underline-offset:4px}
+.sky-map{margin:0;align-self:center;text-align:center}
+.sky-map svg{display:block;width:100%;margin:auto;overflow:visible;color:var(--moon);max-height:360px}
+.sky-map figcaption{font:400 .84rem/1.5 var(--mono);color:var(--muted);margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.key{display:inline-flex;align-items:center;gap:8px}
+.key i{display:block;flex:none;border-radius:50%}
+.key-core{width:13px;height:13px;background:var(--star)}
+.key-target{width:7px;height:7px;background:var(--star);outline:1px solid var(--aurora);outline-offset:3px;margin-inline:4px}
+.target,.snapshot{transform-box:fill-box;transform-origin:center}
+.core{fill:var(--star)}.target{fill:var(--star);transition:fill .25s}
+.snapshot{fill:none;stroke:var(--aurora);stroke-width:1;opacity:.85}
+.connector,.signal{fill:none;stroke-linecap:round}
+.connector{stroke:var(--moon);stroke-width:1;opacity:0;stroke-dasharray:100;stroke-dashoffset:100;transition:opacity .3s,stroke-dashoffset .7s}
+[data-phase="patch"] .connector,[data-phase="fail"] .connector,[data-phase="undo"] .connector,[data-phase="healthy"] .connector{opacity:.8;stroke-dashoffset:0}
+.signal{opacity:0;stroke-width:2.7;stroke:var(--star);stroke-dasharray:15 120}
+[data-phase="patch"] .signal{animation:patch-signal .85s .08s ease-out both}
+[data-phase="undo"] .signal{animation:undo-signal .85s ease-out both}
+[data-phase="healthy"] .signal{stroke:var(--aurora);animation:confirm-signal .85s ease-out both}
+[data-paused="true"] .signal{animation-play-state:paused}
+[data-phase="fail"] .target,[data-phase="undo"] .target{fill:var(--flare)}
+[data-phase="healthy"] .target,[data-phase="hold"] .target,[data-phase="morning"] .target{fill:var(--aurora)}
+@keyframes patch-signal{0%{stroke-dashoffset:15;opacity:0}16%,85%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes undo-signal{0%{stroke-dashoffset:15;opacity:0}16%,85%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes confirm-signal{0%{stroke-dashoffset:-100;opacity:0}16%,85%{opacity:1}100%{stroke-dashoffset:15;opacity:0}}
+.event{margin:30px 0 0;border-block:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:5em 1fr;align-items:baseline;gap:12px;min-height:84px}
+.event time{font:600 1.2rem var(--mono);color:var(--aurora)}.event strong,.event span{display:block}.event span{color:var(--moon);font-size:.97rem}
+.night-notes{margin:15px 0 0}.night-notes summary,.case-file summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding-block:8px}
+.night-notes .nightlog{margin-top:12px}
+#casefile{padding-top:clamp(42px,6vw,80px)}
+.case-head{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:28px}.case-head p{color:var(--moon);margin:0 0 12px}
+#casefile h2{margin-bottom:.2em}
+.case-detail{margin:30px 0 0;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#casefile .case-detail figcaption{margin:0;padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--muted);font:400 .84rem/1.5 var(--mono)}
+.case-step{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding-top:16px}
+.case-step strong{color:var(--star);font:600 clamp(1.06rem,2.1vw,1.4rem)/1.4 var(--body)}
+.case-result{display:inline-flex;align-items:baseline;gap:14px;font:400 .94rem/1.5 var(--mono);white-space:nowrap}
+.case-result b{font-weight:400;color:var(--aurora)}.case-result time{color:var(--moon)}
+.case-file{margin-top:16px}.case-file figure{margin:12px 0}
+.job-image{position:relative}.job-image img{width:100%;display:block;height:auto}
+/* The outline is drawn by the page, placed in percent of rollback.png (1360 by 1030). Move it if the image is replaced. */
+.job-image:after{content:"";position:absolute;left:4.6%;width:45.4%;top:62.05%;height:4.55%;border:2px solid var(--aurora);border-radius:4px;pointer-events:none}
+#casefile figcaption{color:var(--moon);margin-top:8px;font-size:.94rem}
+.dawn{height:clamp(140px,20vw,250px)}
+.morning{background:var(--dawn);color:var(--ink);min-height:82vh;display:flex;align-items:center}
+.morning-inner{width:100%;max-width:var(--max);margin:auto;padding:52px var(--pad) 72px}
+.morning-grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(24px,5vw,70px)}
+.morning .eyeline{color:#604c50}.morning-clock{font:400 1.4rem var(--mono);display:block;margin:0 0 24px}
+.morning h2{font:800 clamp(2.8rem,5vw,4.8rem)/.99 var(--display);letter-spacing:-.055em;margin:0 0 30px}
+.morning h2 span{display:block}
+.letter{color:var(--ink);background:#fff3df;border:1px solid #dfbc96;border-radius:12px;box-shadow:0 12px 32px #8d5d3620;padding:clamp(18px,3vw,34px)}
+.letter h3{font:700 1.45rem/1.2 var(--display);margin:.7em 0}
+.letter .eyeline{padding-bottom:15px;border-bottom:1px solid #d7b9a0;margin:0}
+.letter p{margin:.75em 0}.letter p:last-child{margin-bottom:0}
+/* On a phone the status line sits right under the button, and the galaxy below it, so that what changes can be read without scrolling. */
+@media(max-width:720px){.night-scene{display:flex;flex-direction:column}.scene-grid{display:contents}.night-scene .event{order:1}.sky-map{order:2;margin-top:18px}.night-notes{order:3}.night-scene > .fine{order:4}.case-head,.morning-grid{grid-template-columns:1fr}.scene-grid{gap:6px}.scene-title{font-size:clamp(2rem,8.5vw,3.6rem)}.scene-title span{display:inline}.night-scene{padding-top:32px}.scene-copy{max-width:48ch;margin-block:12px 16px}.sky-map svg{height:clamp(190px,58vw,270px)}.sky-map figcaption{margin:6px 0 0}.target{transform:scale(1.5)}.snapshot{transform:scale(1.35)}.event{margin-top:16px}.case-head{gap:12px}.morning{min-height:92svh}.morning h2{max-width:12ch}.case-detail{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero *,.signal{animation:none!important;transition:none!important}}
