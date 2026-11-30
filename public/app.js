@@ -12,7 +12,7 @@
   if (!button || !clock || !title || !info) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var events = [
-    ['ready', '02:00', 'Snapshot verified', 'The open ring marks the web server’s recovery point.'],
+    ['ready', '02:00', 'Snapshot verified', 'The ring marks the snapshot Liminal can restore.'],
     ['patch', '02:01', 'Patch sent', 'Seven packages are installed, including a new nginx.'],
     ['fail', '02:02', 'Health check failed', 'Port 443 stays silent through three checks.'],
     ['undo', '02:05', 'Restoring the snapshot', 'Liminal returns the web server to its 02:00 snapshot.'],
